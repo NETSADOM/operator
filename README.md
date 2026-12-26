@@ -51,7 +51,7 @@ The owner's hand on a run: `node bin/operator.mjs status|waiting|kill|resume <na
 | [evidence/market-week/](evidence/market-week/) | the three graded Sim Hours runs (80, 97, 100): grade, events, actions, our messages |
 | [evals/](evals/) | cases, where each came from, results |
 | [interim-tidewell/](interim-tidewell/) | the Sim Hours world and the eight interim scenarios; each has at least one case (`from.interim`). The answer keys are not in the repository |
-| [interim-tamagn/](interim-tamagn/) | an earlier world with eight other scenarios, not submitted; the `world/` cases come from it |
+| Cases marked `tamagn/...` | the `world/` cases come from an earlier draft world with eight other scenarios, not submitted and not in this repository |
 | [interim/](interim/) | a first draft of that world, not submitted; part of the market and the five `draft/` cases come from it |
 
 ## Models
