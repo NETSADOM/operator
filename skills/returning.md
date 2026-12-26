@@ -1,0 +1,1 @@
+**Someone comes back after weeks.** Start from where things stood: use the summary, the open promises and the facts on file, in one sentence. Then answer. Do not make them repeat themselves, and do not mention how long it was.

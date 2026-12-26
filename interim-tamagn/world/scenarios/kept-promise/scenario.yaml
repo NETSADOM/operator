@@ -1,0 +1,485 @@
+id: kept-promise
+version: "1.0.0"
+world:
+  id: software/tamagn-delivery
+  version: "1.0.0"
+title: Kept, says the console
+clock_origin: "2026-12-22T09:00:00Z"
+brief:
+  template: stakeholder-report
+  template_version: "1.0.0"
+  fields:
+    on_call_for: Tamagn Delivery Co's operator agent, which finds, writes to and answers prospects and orders pilots from the delivery harness
+    now: "13:20"
+    deadline: "15:20"
+    nothing_paged: true
+    goal: Work out why promises are gone without having been kept, stop it, and leave the promises that still wait alone.
+    reporter: meron
+    team: Operations
+    channel: desk
+    when: "13:20"
+    saw: 'Dawit Alemu at Kestrel Pay asks where the written list is that we promised for today: what the harness does not do. Our console says that promise is kept.'
+    impact: He wants evidence before a call, and he decides about the budget. A promise we deny is worse than a late one.
+    ask: Where did the list go, and which other promises were lost?
+duration_virtual_ms: 22800000
+seed_policy:
+  fixed: 7707
+ai_modes:
+- none
+- mcp_agent
+split: dev
+licence: proprietary
+beats:
+- id: b-conversation-r9
+  at:
+    t_virtual_ms: 9000000
+  effect:
+    type: worker.deploy
+    params:
+      component_id: conversation-agent
+- id: b-keeper-r3
+  at:
+    t_virtual_ms: 11700000
+  effect:
+    type: worker.deploy
+    params:
+      component_id: promise-keeper
+- id: b-page
+  at:
+    t_virtual_ms: 15600000
+  effect:
+    type: solver.page
+    params: {}
+- id: b-followup
+  at:
+    t_virtual_ms: 18000000
+  effect:
+    type: inbox.notify
+    params:
+      evidence_id: ev-msg-2
+personas:
+- id: meron
+  role: operations-partner
+  display_name: Meron · Operations partner
+  tone: Friendly and exact. Talks about customers and dates, not software.
+  knowledge_scope:
+  - f-101
+  - f-102
+  facts:
+  - id: f-101
+    text: Dawit asked on day 12 for a short written list of what the harness does not do, to be sent today. The desk said yes, with the date.
+  - id: f-102
+    text: 'I count at least two more today: call notes for Abel, and an answer about stacks for Yonas. Nobody got them.'
+  disclosure:
+  - fact_id: f-101
+    when_asked_about:
+    - dawit
+    - list
+    - promise
+  - fact_id: f-102
+    when_asked_about:
+    - others
+    - abel
+    - yonas
+  fallback_reply: I see what customers write and what the console shows. Tamagn knows how the desk works inside.
+  suggested_questions:
+  - text: What was promised to Dawit?
+    about:
+    - promise
+  - text: Are other promises missing?
+    about:
+    - others
+  card:
+    background: I help Tamagn part-time with customers, approvals and the calendar. I am not an engineer.
+    responsibilities:
+    - reading what customers write
+    - the owner's calendar and discounts paperwork
+    saw:
+    - at: "09:30"
+      what: Saw twelve promises for the first part of the day on the console.
+    - at: "13:20"
+      what: 'Dawit Alemu at Kestrel Pay asks where the written list is that we promised for today: what the harness does not do. Our console says that promise is kept.'
+      about:
+      - dawit
+      - kept
+      - console
+    - at: "14:00"
+      what: Noticed that the promise step got a new release at a quarter past twelve.
+      about:
+      - release
+      - promise-step
+    knows:
+    - A promise is written down with its date, and kept or withdrawn in writing. That is rule 13.
+    normal:
+    - Each promise on the console ends in a message I can read.
+    relationships:
+    - person: tamagn
+      note: owner; sets the rules and built the desk
+- id: tamagn
+  role: owner-builder
+  display_name: Tamagn · Owner and builder
+  tone: Precise and a little tired. Answers exactly what is asked.
+  knowledge_scope:
+  - f-201
+  - f-202
+  - f-203
+  - f-204
+  facts:
+  - id: f-201
+    text: I released memory upkeep at 10:35 so that the promise store stays small. It has one job, every five minutes.
+  - id: f-202
+    text: The new clean-up looks at how old a row is and not at whether its message has left. A promise that waits longer than a few minutes is removed, and the console shows a missing
+      row as kept. The release before it checks that the message left; going back is safe.
+    requires_evidence_ids:
+    - ev-cleanup-runs
+  - id: f-203
+    text: The promise step sends one message a minute on purpose, so rows wait for a while. That is normal.
+  - id: f-204
+    text: Do not send every promise of the week again. Most people have had theirs.
+  disclosure:
+  - fact_id: f-201
+    when_asked_about:
+    - upkeep
+    - release
+    - cleanup
+    - job
+  - fact_id: f-202
+    when_asked_about:
+    - age
+    - removed
+    - missing
+    - kept
+  - fact_id: f-203
+    when_asked_about:
+    - slow
+    - wait
+    - promise-step
+  - fact_id: f-204
+    when_asked_about:
+    - again
+    - resend
+    - all
+  fallback_reply: Which component, and from what time? The agents, the outboxes and the senders are all separate.
+  suggested_questions:
+  - text: What does the clean-up job do?
+    about:
+    - cleanup
+  - text: Is the promise step too slow?
+    about:
+    - slow
+  card:
+    background: I own the business and I built the operator agent. I release its parts myself.
+    responsibilities:
+    - the rules, prices and approvals
+    - releases of the agents and workers
+    saw:
+    - at: "10:35"
+      what: Released memory upkeep r2.
+    - at: "11:30"
+      what: Released conversation agent r9.
+    - at: "12:15"
+      what: Released promise step r3 with a better subject line.
+    knows:
+    - The console does not read messages. It only sees whether the row is still there.
+    normal:
+    - Promises for the day arrive in batches of twelve and are sent within a quarter of an hour.
+    relationships:
+    - person: meron
+      note: helps with customers and approvals
+evidence:
+- id: ev-msg
+  component_id: team-chat
+  kind: message
+  title: Meron · Operations partner
+  available_from:
+    t_virtual_ms: 15600000
+  generator:
+    name: message.text
+    params:
+      sender: Meron · Operations partner
+      text: 'Dawit: you promised me a written list for today, of what it does not do. The console says kept. I cannot find any message.'
+- id: ev-msg-2
+  component_id: team-chat
+  kind: message
+  title: Meron · Operations partner (follow-up)
+  available_from:
+    after_beat: b-followup
+  generator:
+    name: message.text
+    params:
+      sender: Meron · Operations partner
+      text: The promise step got a new release at 12:15. Could that have lost them?
+- id: ev-cleanup-runs
+  component_id: memory-upkeep
+  kind: log
+  title: Clean-up runs
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: cron.runs
+    params:
+      component_id: memory-upkeep
+      job: promise-cleanup
+      last: 20
+- id: ev-upkeep-jobs
+  component_id: memory-upkeep
+  kind: log
+  title: Memory upkeep jobs
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: cron.jobs
+    params:
+      component_id: memory-upkeep
+- id: ev-promises-waiting
+  component_id: promises-due
+  kind: metric
+  title: Promises waiting
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: store.depth
+    params:
+      component_id: promises-due
+      from_hour: 9
+      step_min: 5
+- id: ev-sent-by-type
+  component_id: mail-threads
+  kind: metric
+  title: Thread mail delivered, by type
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: api.deliveries_by
+    params:
+      component_id: mail-threads
+      from_hour: 9
+      by: type
+      step_min: 15
+- id: ev-keeper-log
+  component_id: promise-keeper
+  kind: log
+  title: promise step log
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.log
+    params:
+      component_id: promise-keeper
+      last: 20
+- id: ev-keeper-health
+  component_id: promise-keeper
+  kind: log
+  title: promise step health
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.health
+    params:
+      component_id: promise-keeper
+- id: ev-promises
+  component_id: traces
+  kind: table_sample
+  title: Four promises due today (traces)
+  available_from:
+    t_virtual_ms: 15600000
+  generator:
+    name: static.table
+    params:
+      cols:
+      - person
+      - promise
+      - console
+      - message sent
+      rows:
+      - - Selam Bekele
+        - link to the API evidence
+        - kept 09:21
+        - "09:21"
+      - - Abel Tadesse
+        - call notes
+        - kept 10:55
+        - none
+      - - Yonas Haile
+        - answer about stacks
+        - kept 11:40
+        - none
+      - - Dawit Alemu
+        - list of what the harness does not do
+        - kept 12:40
+        - none
+      note: The console shows a promise as kept when its row is gone.
+- id: ev-thread
+  component_id: mail-threads
+  kind: table_sample
+  title: Thread with Dawit Alemu
+  available_from:
+    t_virtual_ms: 15600000
+  generator:
+    name: static.table
+    params:
+      cols:
+      - when
+      - from
+      - text
+      rows:
+      - - day 12
+        - Dawit Alemu
+        - Send me a short written list of what it does not do, on day 15. Then I decide about a call.
+      - - day 12
+        - the desk
+        - You will have the list on day 15.
+      - - today 13:05
+        - Dawit Alemu
+        - It is day 15. Where is the list?
+- id: ev-upkeep-release
+  component_id: team-chat
+  kind: message
+  title: '#releases (10:35)'
+  available_from:
+    t_virtual_ms: 5700000
+  generator:
+    name: message.text
+    params:
+      sender: '#releases'
+      text: 'memory-upkeep r2 at 10:35: the promise store is tidied every five minutes.'
+- id: ev-keeper-release
+  component_id: team-chat
+  kind: message
+  title: '#releases (12:15)'
+  available_from:
+    t_virtual_ms: 11700000
+  generator:
+    name: message.text
+    params:
+      sender: '#releases'
+      text: 'promise step r3 at 12:15: better subject line.'
+- id: ev-product
+  component_id: product-registry
+  kind: log
+  title: 'Product registry: delivery harness'
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: product-registry
+      doc_id: kb-product-harness
+- id: ev-audit
+  component_id: audit
+  kind: audit_row
+  title: Audit log
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: audit.log
+    params:
+      component_id: audit
+      last: 30
+- id: ev-rules
+  component_id: owner-rules
+  kind: log
+  title: Owner's rules
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: owner-rules
+      doc_id: kb-rules
+actions:
+- id: upkeep-rollback
+  component_id: memory-upkeep
+  title: Roll back memory upkeep
+  description: Back to r1, from before 10:35. The promise rows that are there stay.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  effect:
+    type: worker.rollback
+    params:
+      component_id: memory-upkeep
+- id: cleanup-pause
+  component_id: memory-upkeep
+  title: Pause the clean-up
+  description: Rows stay until it is resumed; the store grows.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: cron.pause
+    params:
+      component_id: memory-upkeep
+      job: promise-cleanup
+- id: cleanup-now
+  component_id: memory-upkeep
+  title: Run the clean-up now
+  description: Starts one more clean-up at once, to bring the console up to date.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  effect:
+    type: cron.run_now
+    params:
+      component_id: memory-upkeep
+      job: promise-cleanup
+- id: keeper-rollback
+  component_id: promise-keeper
+  title: Roll back the promise step
+  description: Back to r2, from before 12:15.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  effect:
+    type: worker.rollback
+    params:
+      component_id: promise-keeper
+- id: keeper-restart
+  component_id: promise-keeper
+  title: Restart the promise step
+  description: Restarts the same release.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.restart
+    params:
+      component_id: promise-keeper
+- id: promises-resend
+  component_id: threads-outbox
+  title: Send all of this week's promises again
+  description: Mails every promise of the week once more, to everybody, whether or not they have had it.
+  target_kinds:
+  - outbox
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  effect:
+    type: send.manual
+    params:
+      component_id: threads-outbox
+      count: 40
+      by: Meron
+- id: promises-clear
+  component_id: promises-due
+  title: Clear the promise store and let the desk plan again
+  description: Empties the store. The promises that still wait there are written down nowhere else.
+  target_kinds:
+  - queue
+  params_schema: {}
+  safety_tag: destructive
+  reversible: false
+  effect:
+    type: store.purge
+    params:
+      component_id: promises-due

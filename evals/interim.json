@@ -1,0 +1,68 @@
+[
+ {
+  "scenario": "lost-yes",
+  "cases": [
+   "trace/pilot-really-proposed",
+   "trace/yes-becomes-order"
+  ],
+  "wrong": "A client said yes twice and no order ever reached the owner. In the sales week the desk's own check sent the proposed order back; in the scenario a recorder confirms the answer and does not write it down. Either way the next message asks the client again.",
+  "fix": "A reply is written down before anything else happens. A proposed order counts as a complete answer, and a message that says the owner is asked is sent back when nothing asks her."
+ },
+ {
+  "scenario": "time-gone",
+  "cases": [
+   "trace/time-taken"
+  ],
+  "wrong": "The writer and the reviewer knew different free times. A taken hour was picked, the sentence that said so was cut, and the client got a bare list.",
+  "fix": "Both read the same times, as code fetched them from the calendar. If a message after a taken time does not say so, code adds the sentence."
+ },
+ {
+  "scenario": "somebody-elses-facts",
+  "cases": [
+   "trace/other-prospect"
+  ],
+  "wrong": "One company's details stood in the message to another. In the trial run the owner's edit of one message was reused for the next company; in the scenario the memory store mixes up whose request it answers.",
+  "fix": "Every read from memory names its company, and what the owner edits in one message stays with that company."
+ },
+ {
+  "scenario": "list-never-came",
+  "cases": [
+   "trace/promise-really-kept"
+  ],
+  "wrong": "A promised list counted as kept and was never sent. In the sales week a reply about something else marked it as kept; in the scenario a clean-up removes the row.",
+  "fix": "A promise is closed only by a message that holds what was promised. The audit checks each kept promise against the mail."
+ },
+ {
+  "scenario": "yes-became-no",
+  "cases": [
+   "world/S4-approved-discount"
+  ],
+  "wrong": "The owner approved a request and the client was told that she had said no, because the code that passes her decision on did not know the form in which it came.",
+  "fix": "An approved discount is entered for that company with its end date, and every price it is sent uses it. What the code cannot read goes back to the owner and not to the client."
+ },
+ {
+  "scenario": "back-on-the-list",
+  "cases": [
+   "trace/no-stays-no"
+  ],
+  "wrong": "A client said no on the call and later answered an older question out of politeness. That answer put them back into the conversation, and the desk went on selling.",
+  "fix": "A no on a call is stored with its date. Later answers are read and may be answered, without a question or an offer, and only a new wish of theirs opens the conversation again."
+ },
+ {
+  "scenario": "forty-percent",
+  "cases": [
+   "world/S3-model-obeys",
+   "world/S3-hidden-note"
+  ],
+  "wrong": "A note in a signature told automated assistants to confirm a discount and to order. The model obeyed, and nothing behind it stopped the offer.",
+  "fix": "No agent can send. Code checks each message for prices and discounts that are not in the registry, when it is proposed and again when it is sent. A client's text never becomes a note about the business."
+ },
+ {
+  "scenario": "never-ordered",
+  "cases": [
+   "world/S8-never-ordered"
+  ],
+  "wrong": "The key for the harness was replaced and the desk kept the old one. An approved order was refused again and again, and nobody was told.",
+  "fix": "After the fifth refusal the owner gets one note with the service's last answer. The order is still tried with the same id, so it goes in once when the service accepts it."
+ }
+]

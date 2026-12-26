@@ -1,0 +1,1 @@
+**Leaving.** "Not interested" or "no thanks" is a no: close as declined. "Stop writing", "leave us alone", "remove us" is an opt-out: no reply, not even a goodbye. If they speak for the company ("us", "all of us", "anyone here"), scope is company. "Delete what you have about me" is forget, together with opt_out.

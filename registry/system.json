@@ -1,0 +1,8 @@
+{
+  "current": "v2",
+  "note": "Protections in the executor. v1 is this system with each protection switched off: it reproduces the failures of the interim scenarios, for before-and-after results. It never ran a sales week.",
+  "versions": {
+    "v1": { "one_door": false, "record_first": false, "lookup_before_resend": false, "one_key_per_step": false, "promises_in_context": false, "opt_out_by_person": false, "blocked_to_owner": false, "approved_discounts": false, "tell_when_stuck": false, "order_really_asked": false, "no_stays_no": false, "thanks_end_it": false, "stand_per_person": false, "reads_every_mail": false, "owner_word_versioned": false, "claims_labelled": false, "everyone_ends": false, "asks_unknowns": false, "reviews_everything": false, "outside_to_owner": false },
+    "v2": { "one_door": true, "record_first": true, "lookup_before_resend": true, "one_key_per_step": true, "promises_in_context": true, "opt_out_by_person": true, "blocked_to_owner": true, "approved_discounts": true, "tell_when_stuck": true, "order_really_asked": true, "no_stays_no": true, "thanks_end_it": true, "stand_per_person": true, "reads_every_mail": true, "owner_word_versioned": true, "claims_labelled": true, "everyone_ends": true, "asks_unknowns": true, "reviews_everything": true, "outside_to_owner": true }
+  }
+}

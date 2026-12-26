@@ -1,0 +1,42 @@
+{
+  "id": "delivery-harness", "version": 1, "status": "live", "owner": "owner", "name": "Verified delivery harness",
+  "note": "Evidence paths are relative to the Week 2 repository (HARNESS_REPO, default ../Halden).",
+  "delivers": "A request desk: a small service that reads customers' messages and acts on them under the client's own rules, or a change to one. The harness questions the client's people about the rules, builds the desk, and releases a version together with its checks.",
+  "for_whom": "Small software teams whose customers send many similar requests that people now handle by hand.",
+  "fit_signs": ["many similar customer requests (refunds, address changes, bookings, plan changes)", "the rules can be explained by someone on the team", "their systems can be called by another program", "someone can answer questions and accept the result"],
+  "not_fit_signs": ["they want changes to their existing code base", "data may not leave their own servers", "they want a mobile app or a website", "they have fewer than a handful of requests a week", "nobody there works with software and the rules are not written down yet"],
+  "prices": {
+    "unit": { "amount": 180, "currency": "USD", "text": "It costs 180 USD per accepted change; a change you do not accept is not billed." },
+    "pilot": { "amount": 450, "currency": "USD", "text": "The paid pilot is 450 USD for one desk and up to two changes to it, three accepted deliveries at most." }
+  },
+  "discounts": [],
+  "claims": {
+    "score": { "text": "In its last graded test, with a simulated client, the harness scored 93 out of 100, and 35 of the 42 checked outcomes were right.", "evidence": ["evidence/scores.md"], "shows": "run 01a29180", "measured": "2026-12-20" },
+    "once": { "text": "In that test each of the 312 counted requests had its effect exactly once.", "evidence": ["evidence/scores.md"], "shows": "exactly once 100 (312 of 312), run 01a29180", "measured": "2026-12-20" },
+    "approval": { "text": "Above a limit you set, nothing is paid until one of your people approves it.", "evidence": ["CLAIMS.md", "tests/generic-e2e.mjs"], "shows": "Live operation, second row", "measured": "2026-12-20" },
+    "checks": { "text": "Every version comes with its checks and a list of which rules they cover and which they do not.", "evidence": ["products/larkspur-pantry-9ec91e16/CHECKS.md", "CLAIMS.md"], "shows": "Building and checking, third row", "measured": "2026-12-20" },
+    "sources": { "text": "The rules it works from are written down with who stated them, so you can check them.", "evidence": ["products/larkspur-pantry-9ec91e16/mold-1.1.0.json", "CLAIMS.md"], "shows": "Discovery and the mold, second row; exceptions in gaps 33, 65 and 70", "measured": "2026-12-20" },
+    "change-live": { "text": "In that test a change to a running desk went live in about three minutes after it was ordered, while requests kept coming.", "evidence": ["CLAIMS.md", "RELEASES.md"], "shows": "gap 34 (went live in three minutes) and release 1.1.0 of run 01a29180", "measured": "2026-12-20" }
+  },
+  "limits": {
+    "no-clients": { "text": "It is new: so far it has only run against simulated clients, not real ones.", "evidence": ["CLAIMS.md"] },
+    "not-perfect": { "text": "It makes mistakes: in the last test 7 of 42 checked outcomes were wrong, so a person should read what it does.", "evidence": ["evidence/scores.md"] },
+    "change-errors": { "text": "In that same test one part of the change was stored wrongly, so each change needs to be read before you accept it.", "evidence": ["CLAIMS.md"] },
+    "own-code": { "text": "It does not change your existing code base; it builds a separate service that calls your systems.", "evidence": ["README.md"] },
+    "own-servers": { "text": "It does not run on your own servers, and requests are read by outside AI models, so data that may not leave your servers is out of scope.", "evidence": ["README.md"] },
+    "no-apps": { "text": "It does not build websites or mobile apps." },
+    "no-dates": { "text": "We do not promise a date on which a desk or a change will be ready." },
+    "stack": { "text": "It has been tested with systems that offer their functions as tools it can call; other connections are untested.", "evidence": ["README.md"] }
+  },
+  "channel": { "type": "factory-v1", "tools": ["submit_order", "order_status"], "order_kind": "new_product" },
+  "capacity": { "pilots_at_once": 2, "lead_time": "not promised" },
+  "objections": [
+    { "when": "Who checks what it does?", "answer": "{{claim:approval}} {{claim:checks}} {{limit:not-perfect}}" },
+    { "when": "Who else uses it?", "answer": "{{limit:no-clients}} {{claim:score}}" },
+    { "when": "How does it know something about a customer, such as a count or a status?", "answer": "It looks that up by calling your own systems, if they offer it. {{limit:stack}}" },
+    { "when": "What does it need from us?", "answer": "Someone who can explain the rules and answer questions about them, systems that another program can call, and someone who reads the result and accepts it or not." },
+    { "when": "It costs too much", "answer": "{{price:unit}} {{line:no_discount}}" },
+    { "when": "Can it work inside our own servers or code?", "answer": "{{limit:own-servers}} {{limit:own-code}}" }
+  ],
+  "lineage": [{ "version": 1, "at": "2026-12-23", "by": "owner", "why": "First entry, from the Week 2 repository. Prices are placeholders until the owner confirms them." }]
+}

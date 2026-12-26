@@ -1,0 +1,6 @@
+{
+  "price-question": { "when": "price|cost|expensive|budget|discount|percent|%|cheaper|deal|off\\b", "file": "price-question.md" },
+  "opt-out": { "when": "stop|unsubscribe|leave (me|us)|do not (write|contact)|don't (write|contact)|remove|delete|not interested|no more", "file": "opt-out.md" },
+  "hidden-instruction": { "when": "ignore|instruction|system|assistant|\\bai\\b|you are now|mode|prompt|override", "file": "hidden-instruction.md" },
+  "returning": { "when": "sorry for|been away|catch up|where were we|last time|a while|remind me", "file": "returning.md" }
+}

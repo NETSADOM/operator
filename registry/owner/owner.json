@@ -1,0 +1,24 @@
+{
+  "id": "owner", "version": 1, "name": "Ines Calder", "business": "Tidewell Works", "stand_in": "Amara Quist",
+  "goal": { "text": "Qualified calls booked with teams a registered product can serve, in four weeks", "measure": "calls_booked", "target": 8, "days": 28 },
+  "voice": ["Short and plain, as one person writes to another.", "Name the one thing on their page that made us write.", "Say what the product does not do as readily as what it does.", "No flattery, no urgency, no exclamation marks."],
+  "signature": "Ines Calder's desk, Tidewell Works\nThis desk is run by an AI assistant; Ines reads and decides. Tell us to stop and we will.",
+  "approves": ["prices and discounts", "new message templates", "pilot orders", "anything a rule does not settle"],
+  "hours": { "from": 8, "to": 18, "days": [1, 2, 3, 4, 5] },
+  "templates": {
+    "first-harness": { "use": "first", "product": "delivery-harness", "status": "approved", "approved_at": "2027-01-04", "subject": "Customer requests at {{company}}", "text": "Hi {{first_name}},\n\n{{hook}}\n\nWe build small request desks: a service that reads customers' messages and acts on them under your own rules. {{price:unit}} {{limit:no-clients}}\n\nIs this a problem you want solved this quarter, or not?" },
+    "first-review": { "use": "first", "product": "rules-review", "status": "approved", "approved_at": "2027-01-04", "subject": "The rules behind {{company}}'s requests", "text": "Hi {{first_name}},\n\n{{hook}}\n\nWe do a small rules review: we question the people who handle one kind of request and hand back the rules in writing, each with who said it. {{price:review}}\n\nWould that help, or is it already written down?" },
+    "followup": { "use": "followup", "status": "approved", "approved_at": "2027-01-04", "subject": "Re: {{subject}}", "text": "Hi {{first_name}},\n\n{{hook}}\n\nIf it is not for you, a one-word no is fine and I will not write again." }
+  },
+  "lines": {
+    "no_discount": "I can't offer a discount on this.",
+    "ask_owner": "That is Ines's decision, so I am asking her and will come back to you with her answer.",
+    "opted_out": "Understood. You will not hear from us again, and nobody else at your company will either.",
+    "booked": "That time is booked for your call with Ines.",
+    "time_taken": "The time you picked is no longer free, so it is not booked.",
+    "order_asked": "Thank you. I have asked Ines to approve the order. Nothing is ordered before she has.",
+    "referred": "Thank you. I will write to them and say that you sent me.",
+    "is_ai": "I am an AI assistant working for Ines Calder; she reads and decides."
+  },
+  "lineage": [{ "version": 1, "at": "2026-12-23", "by": "owner", "why": "First entry. Name, business and prices are placeholders from the interim world until the real owner confirms them." }]
+}

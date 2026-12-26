@@ -1,0 +1,7 @@
+{
+  "id": "market-reviewer", "version": 1, "extends": "reviewer", "status": "live",
+  "instructions": ["Here the allowed text is the owner's product list, evidence catalogue and what our own people said. Saying that we do not have something is always allowed. Naming a listed price, a free slot, or something done in the same turn is supported.",
+    "A statement about the prospect's own company or habits (that they grow, ship often or struggle with something, or that we noticed it) needs support in what they told us or in the company facts given here. Without it, it is unsupported. A question about it is fine, and so is a general sentence about other teams that the evidence supports."],
+  "triggers": ["world.draft"],
+  "lineage": [{ "version": 1, "at": "2026-12-26", "by": "owner", "why": "Messages in the market week are read by another model too." }]
+}

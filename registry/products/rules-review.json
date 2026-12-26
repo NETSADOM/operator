@@ -1,0 +1,23 @@
+{
+  "id": "rules-review", "version": 1, "status": "live", "owner": "owner", "name": "Rules review",
+  "note": "The second product: the harness's interview step sold alone, delivered by hand. It exists only as this entry.",
+  "delivers": "One written document: the rules behind one kind of customer request, each with who said it, and where two people disagree.",
+  "for_whom": "Teams whose request rules live in people's heads.",
+  "fit_signs": ["different people answer the same request differently", "new staff take long to learn the rules", "nobody has the rules in writing", "they are not ready to automate"],
+  "not_fit_signs": ["their rules are already written and followed", "one person handles everything"],
+  "prices": { "review": { "amount": 120, "currency": "USD", "text": "It is a fixed 120 USD for one kind of request." } },
+  "discounts": [],
+  "claims": {
+    "found": { "text": "In our last graded test the interview found 6 of 7 rules that nobody had written down, with 22 questions.", "evidence": ["evidence/scores.md", "RESULTS.md"], "shows": "discovery 86 (6 of 7), run 01a29180; 22 discovery questions in the runs table", "measured": "2026-12-20" },
+    "quotes": { "text": "Each rule comes with who said it, with a quote.", "evidence": ["CLAIMS.md", "products/larkspur-pantry-9ec91e16/mold-1.1.0.json"], "shows": "Discovery and the mold, second row; exceptions in gaps 33, 65 and 70", "measured": "2026-12-20" }
+  },
+  "limits": {
+    "not-all": { "text": "It can miss a rule: in four graded tests it found between 4 and 7 of 7.", "evidence": ["evidence/scores.md"] },
+    "no-build": { "text": "It builds and changes nothing; you get a document." },
+    "no-clients": { "text": "It is new: so far it has only been done with simulated clients.", "evidence": ["CLAIMS.md"] }
+  },
+  "channel": { "type": "by-hand", "who": "Amara Quist" },
+  "capacity": { "pilots_at_once": 3 },
+  "objections": [{ "when": "Can we not do this ourselves?", "answer": "You can. {{claim:found}} {{limit:not-all}}" }],
+  "lineage": [{ "version": 1, "at": "2026-12-23", "by": "owner", "why": "Second product. Price is a placeholder until the owner confirms it." }]
+}

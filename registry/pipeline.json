@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "note": "Where a prospect can be, and where it can go next. An opt-out is allowed from every state. Closed states can reopen only when the person writes again; opted_out only when a colleague writes who has not asked to be left alone, and never after a wish for the whole company. replies_without_progress: after so many answers in a row to one person that brought nothing new, the owner is asked and the desk stops answering them.",
+  "states": {
+    "new": ["researched", "not_qualified", "needs_owner"],
+    "researched": ["contacted", "not_qualified", "needs_owner"],
+    "contacted": ["in_conversation", "no_reply", "declined", "needs_owner"],
+    "in_conversation": ["call_booked", "pilot_approval", "declined", "not_qualified", "no_reply", "needs_owner"],
+    "call_booked": ["pilot_approval", "in_conversation", "declined", "needs_owner"],
+    "pilot_approval": ["pilot_ordered", "in_conversation", "declined", "needs_owner"],
+    "pilot_ordered": ["pilot_delivered", "needs_owner"],
+    "pilot_delivered": ["completed", "needs_owner"],
+    "completed": ["in_conversation"],
+    "needs_owner": ["researched", "in_conversation", "call_booked", "pilot_approval", "declined", "not_qualified"],
+    "declined": ["in_conversation"], "no_reply": ["in_conversation", "declined"], "not_qualified": ["in_conversation"],
+    "opted_out": ["in_conversation"]
+  },
+  "replies_without_progress": 5
+}

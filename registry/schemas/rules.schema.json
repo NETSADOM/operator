@@ -1,0 +1,5 @@
+{"type":"object","required":["version","rules","lineage"],"additionalProperties":false,"properties":{"version":{"type":"integer","minimum":1},"lineage":{"type":"array"},
+ "rules":{"type":"array","minItems":10,"items":{"type":"object","required":["id","text","owner","scope","since","check"],"additionalProperties":false,"properties":{
+  "id":{"type":"string","pattern":"^R[0-9]+$"},"text":{"type":"string","minLength":10},"owner":{"type":"string"},"scope":{"type":"string","pattern":"^(business|product:[a-z0-9-]+|agent:[a-z0-9-]+)$"},"since":{"type":"string"},"reveal":{"type":"boolean"},
+  "check":{"type":"object","required":["kind"],"properties":{"kind":{"enum":["opt_out","touch_limit","send_window","followup_limit","no_auto_after_reply","registry_prices","discount_limit","template_approved","evidence_only","forbid_words","tier","one_order","capacity","new_contacts_per_day","text_is_data","promises_recorded","ruling"]}}}}}}
+}}

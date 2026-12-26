@@ -1,0 +1,9 @@
+{"type":"object","required":["id","version","name","goal","voice","signature","approves","hours","templates","lines","lineage"],"additionalProperties":false,"properties":{
+ "id":{"type":"string"},"version":{"type":"integer","minimum":1},"name":{"type":"string"},"business":{"type":"string"},"stand_in":{"type":"string"},
+ "goal":{"type":"object","required":["text","measure","target","days"],"additionalProperties":false,"properties":{"text":{"type":"string"},"measure":{"type":"string"},"target":{"type":"integer","minimum":1},"days":{"type":"integer","minimum":1}}},
+ "voice":{"type":"array","items":{"type":"string"}},"signature":{"type":"string"},"approves":{"type":"array","items":{"type":"string"}},
+ "hours":{"type":"object","required":["from","to","days"],"properties":{"from":{"type":"integer"},"to":{"type":"integer"},"days":{"type":"array","items":{"type":"integer"}}}},
+ "templates":{"type":"object","additionalProperties":{"type":"object","required":["subject","text","status"],"additionalProperties":false,"properties":{"subject":{"type":"string"},"text":{"type":"string"},"status":{"enum":["approved","proposed","refused"]},"use":{"enum":["first","followup","return"]},"product":{"type":"string"},"approved_at":{"type":"string"}}}},
+ "lines":{"type":"object","additionalProperties":{"type":"string"}},
+ "lineage":{"type":"array","minItems":1,"items":{"type":"object"}}
+}}

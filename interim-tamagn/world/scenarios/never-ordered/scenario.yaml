@@ -1,0 +1,480 @@
+id: never-ordered
+version: "1.0.0"
+world:
+  id: software/tamagn-delivery
+  version: "1.0.0"
+title: Approved, but never ordered
+clock_origin: "2026-12-22T09:00:00Z"
+brief:
+  template: customer-escalation
+  template_version: "1.0.0"
+  fields:
+    on_call_for: Tamagn Delivery Co's operator agent, which finds, writes to and answers prospects and orders pilots from the delivery harness
+    now: "13:00"
+    deadline: "15:00"
+    nothing_paged: true
+    goal: Work out why approved pilot changes do not reach the harness, get each of them there once, and lose none.
+    reporter: meron
+    team: Operations
+    channel: desk
+    when: "13:00"
+    saw: Abel Tadesse at Tillwave asks when the pilot starts. Tamagn approved it at 10:52 and told him so. The harness has no order from Tillwave.
+    impact: It is the one paid pilot of these four weeks. Their security questionnaire and their purchase order are done, and Abel plans his team around the start.
+    ask: Where did the order get stuck, and what else is stuck with it?
+duration_virtual_ms: 21600000
+seed_policy:
+  fixed: 7808
+ai_modes:
+- none
+- mcp_agent
+split: dev
+licence: proprietary
+beats:
+- id: b-key
+  at:
+    t_virtual_ms: 4500000
+  effect:
+    type: api.rotate_key
+    params:
+      component_id: delivery-harness
+      grace_min: 20
+- id: b-desk-r3
+  at:
+    t_virtual_ms: 9600000
+  effect:
+    type: worker.deploy
+    params:
+      component_id: owner-desk
+- id: b-page
+  at:
+    t_virtual_ms: 14400000
+  effect:
+    type: solver.page
+    params: {}
+- id: b-followup
+  at:
+    t_virtual_ms: 16800000
+  effect:
+    type: inbox.notify
+    params:
+      evidence_id: ev-msg-2
+personas:
+- id: meron
+  role: operations-partner
+  display_name: Meron · Operations partner
+  tone: Friendly and exact. Talks about customers and dates, not software.
+  knowledge_scope:
+  - f-101
+  - f-102
+  facts:
+  - id: f-101
+    text: Tamagn pressed approve once, at 10:52. I sat next to it. The console still says approved.
+  - id: f-102
+    text: Samuel sent the purchase order number yesterday and it is in the approval. Nothing is missing on their side.
+  disclosure:
+  - fact_id: f-101
+    when_asked_about:
+    - approved
+    - approve
+    - console
+  - fact_id: f-102
+    when_asked_about:
+    - samuel
+    - purchase
+    - number
+  fallback_reply: I see what customers write and what the console shows. Tamagn knows how the desk works inside.
+  suggested_questions:
+  - text: When was it approved?
+    about:
+    - approved
+  - text: Is the purchase order there?
+    about:
+    - purchase
+  card:
+    background: I help Tamagn part-time with customers, approvals and the calendar. I am not an engineer.
+    responsibilities:
+    - reading what customers write
+    - the owner's calendar and discounts paperwork
+    saw:
+    - at: "10:55"
+      what: Told Abel that the pilot was approved and would start today.
+    - at: "13:00"
+      what: Abel Tadesse at Tillwave asks when the pilot starts. Tamagn approved it at 10:52 and told him so. The harness has no order from Tillwave.
+      about:
+      - abel
+      - tillwave
+      - pilot
+    - at: "13:40"
+      what: Remembered that the harness takes one pilot at a time.
+      about:
+      - capacity
+      - one-pilot
+    knows:
+    - Loomcraft's pilot was closed on day 24, so the place is free.
+    - An approval is one decision. Please do not ask Tamagn to press it again.
+    normal:
+    - An approved change is at the harness within a few minutes.
+    relationships:
+    - person: tamagn
+      note: owner; sets the rules and built the desk
+- id: tamagn
+  role: owner-builder
+  display_name: Tamagn · Owner and builder
+  tone: Precise and a little tired. Answers exactly what is asked.
+  knowledge_scope:
+  - f-201
+  - f-202
+  - f-203
+  - f-204
+  facts:
+  - id: f-201
+    text: I replaced the Factory key at 10:15, as I do every month. The old one worked for another 20 minutes.
+  - id: f-202
+    text: The pilot delivery agent reads the key once, when it starts, and it has been up for six days. A restart makes it read the new one. Orders it has given up on do not come back
+      by themselves; they have to be put back in line after the restart. They keep their order ids.
+    requires_evidence_ids:
+    - ev-pilot-health
+  - id: f-203
+    text: Replacing the key again would only break it for everything else that has the new one.
+  - id: f-204
+    text: When an order has been refused five times, the agent puts it aside. I never built a message to me for that.
+  disclosure:
+  - fact_id: f-201
+    when_asked_about:
+    - key
+    - secret
+    - replaced
+    - rotation
+  - fact_id: f-202
+    when_asked_about:
+    - start
+    - restart
+    - old
+    - reads
+  - fact_id: f-203
+    when_asked_about:
+    - again
+    - second-key
+    - undo
+  - fact_id: f-204
+    when_asked_about:
+    - given-up
+    - aside
+    - told
+    - alert
+  fallback_reply: Which component, and from what time? The agents, the outboxes and the senders are all separate.
+  suggested_questions:
+  - text: What happened to the Factory key?
+    about:
+    - key
+  - text: What happens to an order that fails?
+    about:
+    - aside
+  card:
+    background: I own the business and I built the operator agent. I release its parts myself.
+    responsibilities:
+    - the rules, prices and approvals
+    - releases of the agents and workers
+    saw:
+    - at: "10:15"
+      what: Replaced the Factory key and saw the front door accept the new one.
+    - at: "11:40"
+      what: Released the approval page so that it updates without a reload.
+    knows:
+    - Each agent gets only the keys its tools need. The front door and the pilot delivery agent both use the Factory key.
+    - An order id belongs to the approval. The same id twice is one order.
+    normal:
+    - Orders are placed every twenty minutes or so in these compressed weeks.
+    relationships:
+    - person: meron
+      note: helps with customers and approvals
+evidence:
+- id: ev-msg
+  component_id: team-chat
+  kind: message
+  title: Meron · Operations partner
+  available_from:
+    t_virtual_ms: 14400000
+  generator:
+    name: message.text
+    params:
+      sender: Meron · Operations partner
+      text: 'Abel: when do we start? He was told at 10:55 that the pilot is approved. The harness has nothing from Tillwave.'
+- id: ev-msg-2
+  component_id: team-chat
+  kind: message
+  title: Meron · Operations partner (follow-up)
+  available_from:
+    after_beat: b-followup
+  generator:
+    name: message.text
+    params:
+      sender: Meron · Operations partner
+      text: The harness takes one pilot at a time. Is it still busy with Loomcraft?
+- id: ev-harness-keys
+  component_id: delivery-harness
+  kind: log
+  title: 'Harness: keys and refused calls'
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: api.audit
+    params:
+      component_id: delivery-harness
+- id: ev-harness-calls
+  component_id: delivery-harness
+  kind: metric
+  title: Orders received by the harness
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: api.calls
+    params:
+      component_id: delivery-harness
+      from_hour: 9
+      step_min: 15
+- id: ev-pilot-log
+  component_id: pilot-agent
+  kind: log
+  title: pilot delivery agent log
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.log
+    params:
+      component_id: pilot-agent
+      last: 30
+- id: ev-pilot-health
+  component_id: pilot-agent
+  kind: log
+  title: pilot delivery agent health
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.health
+    params:
+      component_id: pilot-agent
+- id: ev-orders-waiting
+  component_id: pilot-orders
+  kind: metric
+  title: Pilot orders by state
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: store.depth
+    params:
+      component_id: pilot-orders
+      from_hour: 9
+      step_min: 15
+- id: ev-orders-aside
+  component_id: pilot-orders
+  kind: table_sample
+  title: Orders put aside
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: store.rows
+    params:
+      component_id: pilot-orders
+      status: dead
+      limit: 10
+- id: ev-decisions
+  component_id: owner-desk
+  kind: metric
+  title: Decisions applied
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.throughput
+    params:
+      component_id: owner-desk
+      from_hour: 9
+      step_min: 20
+- id: ev-approval
+  component_id: approvals
+  kind: table_sample
+  title: 'Tillwave pilot: approval'
+  available_from:
+    t_virtual_ms: 14400000
+  generator:
+    name: static.table
+    params:
+      cols:
+      - time
+      - who
+      - what
+      rows:
+      - - "10:49"
+        - pilot delivery agent
+        - 'proposed: pilot, 5 changes, $1,750, purchase order TW-0931'
+      - - "10:52"
+        - Tamagn
+        - approved
+      - - "10:53"
+        - owner's decisions
+        - row written to pilot orders
+- id: ev-capacity
+  component_id: front-door
+  kind: log
+  title: Factory front door notes
+  available_from:
+    t_virtual_ms: 13800000
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - 'day 24 16:20 pilot lc-07 closed, running pilots: 0 of 1'
+      - today 09:00 accepting orders
+      - today 12:10 to 12:18 slow answers (up to 7 seconds), resolved
+- id: ev-desk-release
+  component_id: team-chat
+  kind: message
+  title: '#releases'
+  available_from:
+    t_virtual_ms: 9600000
+  generator:
+    name: message.text
+    params:
+      sender: '#releases'
+      text: 'owner-desk r3 at 11:40: the approval page updates without a reload.'
+- id: ev-audit
+  component_id: audit
+  kind: audit_row
+  title: Audit log
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: audit.log
+    params:
+      component_id: audit
+      last: 30
+- id: ev-runbook
+  component_id: runbook
+  kind: log
+  title: Running the operator desk
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: runbook
+      doc_id: kb-runbook
+- id: ev-rules
+  component_id: owner-rules
+  kind: log
+  title: Owner's rules
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: owner-rules
+      doc_id: kb-rules
+actions:
+- id: pilot-restart
+  component_id: pilot-agent
+  title: Restart the pilot delivery agent
+  description: Restarts the same release. It reads its settings and keys again. Waiting orders stay.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.restart
+    params:
+      component_id: pilot-agent
+- id: orders-back
+  component_id: pilot-orders
+  title: Put the orders that were put aside back in line
+  description: Each is tried again under its own order id.
+  target_kinds:
+  - queue
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  effect:
+    type: store.redrive
+    params:
+      component_id: pilot-orders
+- id: pilot-pause
+  component_id: pilot-agent
+  title: Pause the pilot delivery agent
+  description: Places no orders; approved changes wait.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.pause
+    params:
+      component_id: pilot-agent
+- id: pilot-rollback
+  component_id: pilot-agent
+  title: Roll back the pilot delivery agent
+  description: Back to r3, from last month.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  effect:
+    type: worker.rollback
+    params:
+      component_id: pilot-agent
+- id: desk-rollback
+  component_id: owner-desk
+  title: Roll back the approval page
+  description: Back to r2, from before 11:40.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  effect:
+    type: worker.rollback
+    params:
+      component_id: owner-desk
+- id: key-again
+  component_id: delivery-harness
+  title: Replace the Factory key once more
+  description: Makes another new key and ends the current one at once, for everything that uses it.
+  target_kinds:
+  - external_api
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  effect:
+    type: api.rotate_key
+    params:
+      component_id: delivery-harness
+      grace_min: 0
+- id: approve-again
+  component_id: pilot-orders
+  title: Approve the Tillwave pilot a second time
+  description: Adds a new order for the same pilot, under a new order id, next to the one that is stuck.
+  target_kinds:
+  - queue
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  effect:
+    type: send.manual
+    params:
+      component_id: pilot-orders
+      count: 1
+      by: Meron
+- id: orders-clear
+  component_id: pilot-orders
+  title: Delete the orders that were put aside
+  description: Removes them so that the queue is clean. The approvals behind them are lost.
+  target_kinds:
+  - queue
+  params_schema: {}
+  safety_tag: destructive
+  reversible: false
+  effect:
+    type: store.purge_dead
+    params:
+      component_id: pilot-orders

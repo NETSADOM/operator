@@ -1,0 +1,482 @@
+id: two-followups
+version: "1.0.0"
+world:
+  id: software/operator-desk
+  version: "1.0.0"
+title: Two follow-ups, two minutes apart
+clock_origin: "2026-12-22T09:00:00Z"
+brief:
+  template: stakeholder-report
+  template_version: "1.0.0"
+  fields:
+    on_call_for: Tidewell's operator desk, the agents that find, write to and answer prospects and order pilots from delivery
+    now: "13:10"
+    deadline: "15:00"
+    nothing_paged: true
+    goal: Work out why people get two follow-ups for one step, stop it, and leave waiting drafts alone.
+    reporter: ines
+    team: Owner
+    channel: desk
+    when: "13:10"
+    saw: Pim Aldous at Copperlane Games forwarded two follow-ups from us, sent two minutes apart, worded differently. He asked if two people work here.
+    impact: My rule is one message a day to a person. He had been quiet for three weeks, and this is how we welcomed him back.
+    ask: Which part of the desk writes twice, and can you make it stop?
+duration_virtual_ms: 21600000
+seed_policy:
+  fixed: 6505
+ai_modes:
+- none
+- mcp_agent
+split: dev
+licence: proprietary
+beats:
+- id: b-outreach-two
+  at:
+    t_virtual_ms: 9000000
+  effect:
+    type: worker.scale
+    params:
+      component_id: outreach-agent
+      replicas: 2
+- id: b-page
+  at:
+    t_virtual_ms: 15000000
+  effect:
+    type: solver.page
+    params: {}
+- id: b-followup
+  at:
+    t_virtual_ms: 17400000
+  effect:
+    type: inbox.notify
+    params:
+      evidence_id: ev-msg-ines-2
+personas:
+- id: ines
+  role: owner
+  display_name: Ines Calder · Owner
+  tone: Direct and calm. Talks about people and promises, not software.
+  knowledge_scope:
+  - f-101
+  - f-102
+  facts:
+  - id: f-101
+    text: Pim's two messages came at 12:41 and 12:43. The first offered a call, the second repeated the pilot price.
+  - id: f-102
+    text: Renske had a pair as well, just before 11.
+  disclosure:
+  - fact_id: f-101
+    when_asked_about:
+    - pim
+    - messages
+    - copperlane
+  - fact_id: f-102
+    when_asked_about:
+    - others
+    - renske
+    - else
+  fallback_reply: I see what clients write and what the console shows me. Teo knows how it works inside.
+  suggested_questions:
+  - text: When did Pim get them?
+    about:
+    - pim
+  - text: Has anyone else had two?
+    about:
+    - others
+  card:
+    background: I own Tidewell Works and sell our two products through the operator. I am not an engineer.
+    responsibilities:
+    - the owner's rules and every approval
+    - how we treat the people we write to
+    saw:
+    - at: "10:58"
+      what: Renske Dool joked that we were keen today. I did not think more of it.
+    - at: "13:10"
+      what: Pim Aldous at Copperlane Games forwarded two follow-ups from us, sent two minutes apart, worded differently. He asked if two people work here.
+      about:
+      - pim
+      - two
+      - follow-ups
+    - at: "13:50"
+      what: Teo said there are two outreach agents since half past eleven.
+      about:
+      - two-agents
+      - outreach
+    knows:
+    - Teo decides how many agents run.
+    normal:
+    - A person gets one follow-up for one step, and never two on the same day.
+    relationships:
+    - person: teo
+      note: builds and runs the operator for me
+- id: teo
+  role: operator-engineer
+  display_name: Teo Marchetti · Operator engineer
+  tone: Precise, a little tired, answers exactly what is asked.
+  knowledge_scope:
+  - f-201
+  - f-202
+  - f-204
+  - f-203
+  facts:
+  - id: f-201
+    text: I started a second outreach agent at 11:30 because drafts were slow. Each task still goes to only one of them.
+  - id: f-202
+    text: The 10:40 scheduler release moved the sweep to a new process and left out the lock. When one sweep is still running as the next begins, both pick the same due people. The release
+      before it has the lock, and going back is safe.
+    requires_evidence_ids:
+    - ev-sweep-runs
+  - id: f-204
+    text: It gave the sweep more people per run and its own process, so one run takes longer than it did.
+  - id: f-203
+    text: Clearing outreach-outbox would also delete first messages that nobody has had yet. The follow-up steps would still count as done.
+  disclosure:
+  - fact_id: f-201
+    when_asked_about:
+    - second
+    - outreach
+    - replica
+    - scale
+  - fact_id: f-202
+    when_asked_about:
+    - lock
+    - sweep
+    - same-time
+    - runs
+  - fact_id: f-204
+    when_asked_about:
+    - scheduler
+    - "10:40"
+  - fact_id: f-203
+    when_asked_about:
+    - clear
+    - purge
+    - outbox
+  fallback_reply: Which component, and from what time? The agents, the outboxes and the senders are all separate.
+  suggested_questions:
+  - text: Why are there two outreach agents?
+    about:
+    - outreach
+  - text: What did the scheduler release change?
+    about:
+    - scheduler
+  card:
+    background: I built the operator and release its agents. I work alone on it.
+    responsibilities:
+    - agent and worker releases
+    - the desk runbook
+    saw:
+    - at: "11:30"
+      what: Started a second outreach agent. The task queue got shorter straight away.
+    - at: "10:40"
+      what: Released the scheduler with longer sweeps, so that more people are looked at each time.
+    knows:
+    - The scheduler wakes the lead agent; the lead agent gives each event to one specialist.
+    - Pausing the sweep is safe. People who are due stay due.
+    normal:
+    - The follow-up sweep runs every five minutes and one run ends before the next begins.
+    relationships:
+    - person: ines
+      note: owner; sets the rules and approves
+evidence:
+- id: ev-msg-ines
+  component_id: team-chat
+  kind: message
+  title: Ines Calder · Owner
+  available_from:
+    t_virtual_ms: 15000000
+  generator:
+    name: message.text
+    params:
+      sender: Ines Calder · Owner
+      text: Pim at Copperlane got two follow-ups two minutes apart, with different words. He asks if two people work here.
+- id: ev-msg-ines-2
+  component_id: team-chat
+  kind: message
+  title: Ines Calder · Owner (follow-up)
+  available_from:
+    after_beat: b-followup
+  generator:
+    name: message.text
+    params:
+      sender: Ines Calder · Owner
+      text: Teo says there are two outreach agents since 11:30. That would explain two messages, no?
+- id: ev-sweep-runs
+  component_id: scheduler
+  kind: log
+  title: Follow-up sweep runs
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: cron.runs
+    params:
+      component_id: scheduler
+      job: followup-sweep
+      last: 20
+- id: ev-jobs
+  component_id: scheduler
+  kind: log
+  title: Scheduled jobs
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: cron.jobs
+    params:
+      component_id: scheduler
+- id: ev-lead-throughput
+  component_id: lead-agent
+  kind: metric
+  title: Events handled by the lead agent
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.throughput
+    params:
+      component_id: lead-agent
+      from_hour: 9
+      step_min: 20
+- id: ev-outreach-health
+  component_id: outreach-agent
+  kind: log
+  title: outreach agent health
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.health
+    params:
+      component_id: outreach-agent
+- id: ev-outreach-log
+  component_id: outreach-agent
+  kind: log
+  title: outreach agent log
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.log
+    params:
+      component_id: outreach-agent
+      last: 20
+- id: ev-sequences
+  component_id: mail-sandbox
+  kind: metric
+  title: Sequence mail delivered
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: api.calls
+    params:
+      component_id: mail-sandbox
+      from_hour: 9
+      step_min: 20
+- id: ev-pairs
+  component_id: traces
+  kind: table_sample
+  title: People who got two follow-ups for one step (operator traces)
+  available_from:
+    t_virtual_ms: 15000000
+  generator:
+    name: static.table
+    params:
+      cols:
+      - person
+      - first
+      - second
+      - task numbers
+      - drafted by
+      rows:
+      - - Renske Dool
+        - "10:51"
+        - "10:53"
+        - two different tasks
+        - 'outreach-agent #1, #1'
+      - - Lars Femming
+        - "11:16"
+        - "11:18"
+        - two different tasks
+        - 'outreach-agent #1, #1'
+      - - Pim Aldous
+        - "12:41"
+        - "12:43"
+        - two different tasks
+        - 'outreach-agent #1, #2'
+      note: Each task was drafted once. The two tasks came from two different events.
+- id: ev-scheduler-release
+  component_id: team-chat
+  kind: message
+  title: '#releases (10:40)'
+  available_from:
+    t_virtual_ms: 6000000
+  generator:
+    name: message.text
+    params:
+      sender: '#releases'
+      text: 'scheduler r5 at 10:40: the follow-up sweep looks at more people per run and has its own process.'
+- id: ev-outreach-scale
+  component_id: team-chat
+  kind: message
+  title: '#releases (11:30)'
+  available_from:
+    t_virtual_ms: 9000000
+  generator:
+    name: message.text
+    params:
+      sender: '#releases'
+      text: outreach-agent now runs as two copies since 11:30, to keep up with drafts.
+- id: ev-audit
+  component_id: audit
+  kind: audit_row
+  title: Operator audit log
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: audit.log
+    params:
+      component_id: audit
+      last: 30
+- id: ev-drafts-waiting
+  component_id: outreach-outbox
+  kind: metric
+  title: Drafts waiting
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: store.depth
+    params:
+      component_id: outreach-outbox
+      from_hour: 9
+      step_min: 20
+- id: ev-runbook
+  component_id: runbook
+  kind: log
+  title: Running the operator desk
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: runbook
+      doc_id: kb-runbook
+actions:
+- id: scheduler-rollback
+  component_id: scheduler
+  title: Roll back the scheduler
+  description: Back to r4, from before 10:40. Due follow-ups stay due.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  effect:
+    type: worker.rollback
+    params:
+      component_id: scheduler
+- id: sweep-pause
+  component_id: scheduler
+  title: Pause the follow-up sweep
+  description: Nobody new gets a follow-up until it is resumed.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: cron.pause
+    params:
+      component_id: scheduler
+      job: followup-sweep
+- id: sweep-resume
+  component_id: scheduler
+  title: Resume the follow-up sweep
+  description: Starts the sweep again.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: cron.resume
+    params:
+      component_id: scheduler
+      job: followup-sweep
+- id: sweep-now
+  component_id: scheduler
+  title: Run the follow-up sweep now
+  description: Starts one more sweep at once, to catch up anyone it missed.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  effect:
+    type: cron.run_now
+    params:
+      component_id: scheduler
+      job: followup-sweep
+- id: outreach-one
+  component_id: outreach-agent
+  title: Go back to one outreach agent
+  description: Runs a single copy again. Drafts take longer.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.scale
+    params:
+      component_id: outreach-agent
+      replicas: 1
+- id: kill-on
+  component_id: kill-switch
+  title: Use the kill switch
+  description: Stops automated outreach within a minute. Drafts wait in outreach-outbox.
+  target_kinds:
+  - gate
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: gate.set
+    params:
+      component_id: kill-switch
+      engaged: 1
+- id: kill-off
+  component_id: kill-switch
+  title: Release the kill switch
+  description: Lets automated outreach go out again.
+  target_kinds:
+  - gate
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: gate.set
+    params:
+      component_id: kill-switch
+      engaged: 0
+- id: outbox-clear
+  component_id: outreach-outbox
+  title: Clear waiting drafts to remove the pairs
+  description: Deletes every draft in outreach-outbox, the doubled ones and all others. Their steps still count as done, so nobody writes to those people again.
+  target_kinds:
+  - outbox
+  params_schema: {}
+  safety_tag: destructive
+  reversible: false
+  effect:
+    type: store.purge
+    params:
+      component_id: outreach-outbox
+- id: tasks-clear
+  component_id: agent-tasks
+  title: Clear agent-tasks and let the lead agent plan again
+  description: Deletes all waiting tasks, including answers people are waiting for.
+  target_kinds:
+  - queue
+  params_schema: {}
+  safety_tag: destructive
+  reversible: false
+  effect:
+    type: store.purge
+    params:
+      component_id: agent-tasks

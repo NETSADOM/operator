@@ -1,0 +1,17 @@
+__pycache__/
+.env
+# Answer keys of the interim incidents: private until grading is over
+interim/world/scenarios/*/sealed.yaml
+interim/world/scenarios/*/rubric.yaml
+interim/scenario_defs.py
+interim/*.zip
+interim-tamagn/world/scenarios/*/sealed.yaml
+interim-tamagn/world/scenarios/*/rubric.yaml
+interim-tamagn/scenario_defs.py
+interim-tamagn/*.zip
+interim-tidewell/world/scenarios/*/sealed.yaml
+interim-tidewell/world/scenarios/*/rubric.yaml
+interim-tidewell/scenario_defs.py
+interim-tidewell/interview.md
+interim-tidewell/*.zip
+data/

@@ -1,0 +1,142 @@
+[
+ {
+  "found": "An owner's edit of one company's message carried that company's details into the next company's context.",
+  "fix": "The note keeps the owner's remark and the change in length, not the text.",
+  "shown": "case trace/other-prospect; test in tests/state.test.mjs"
+ },
+ {
+  "found": "A call was booked for a time that had already passed.",
+  "fix": "Times are offered counted from when the message can leave; a passed time is neither accepted nor booked.",
+  "shown": "tests/state.test.mjs, \"a time that has passed\""
+ },
+ {
+  "found": "A booking failed because the time was taken, and the confirmation went out anyway.",
+  "fix": "A confirmation waits for its booking and is cancelled when the booking fails.",
+  "shown": "tests/state.test.mjs, \"somebody else took\""
+ },
+ {
+  "found": "\"Delete everything you have about me and do not write again\" was stored as an opt-out only.",
+  "fix": "Code reads deletion wishes too and carries them out at once.",
+  "shown": "tests/state.test.mjs, \"carried out by code\"; case market/forget"
+ },
+ {
+  "found": "The lead agent reported each day that the goal was at risk and chose nobody, while 15 teams waited.",
+  "fix": "With teams waiting it has to choose at least one; it tells the owner about the goal once a week.",
+  "shown": "tests/state.test.mjs, \"the lead has to choose\""
+ },
+ {
+  "found": "A running pilot lost its state when a question about it was handed to the owner.",
+  "fix": "Handing over no longer changes the state of a booked call or a pilot.",
+  "shown": "tests/state.test.mjs, \"keeps its state\""
+ },
+ {
+  "found": "The owner's rule that the first five first messages wait also held back follow-ups.",
+  "fix": "The rule names the use it applies to.",
+  "shown": "tests/door.test.mjs, \"two follow-ups at most\""
+ },
+ {
+  "found": "The reviewer refused a promise with a date three times, because a limit said that no delivery date is promised.",
+  "fix": "The limit now says which date is meant, and the reviewer is given each promise with its date.",
+  "shown": "case rule/R13-promise"
+ },
+ {
+  "found": "A person got the same message twice within an hour: the model wrote the same words for two different events. Two others got identical follow-ups.",
+  "fix": "A draft is compared with everything already sent to that person; the same words are refused.",
+  "shown": "tests/state.test.mjs, \"the same words\"; results/earlier/run-2.json has the failed check"
+ },
+ {
+  "found": "A client was told that the owner had still not approved a pilot that was already delivered. \"I will let you know\" had been stored as a promise and came due later.",
+  "fix": "The order's own status message tells the client; no promise is stored for it.",
+  "shown": "tests/state.test.mjs, \"no promise is kept about the approval\""
+ },
+ {
+  "found": "The owner's note about a call arrived after the client had asked for the pilot, and set the team back to an open conversation.",
+  "fix": "A note about a call no longer moves a team whose pilot is on its way.",
+  "shown": "tests/state.test.mjs, \"a late note\""
+ },
+ {
+  "found": "All teams were offered the same three call times, so bookings collided.",
+  "fix": "A time offered to one team is held for it for two days.",
+  "shown": "tests/state.test.mjs, \"not offered the same call times\""
+ },
+ {
+  "found": "A greeting for a referred colleague was sent to the person who had made the referral.",
+  "fix": "A reply addressed to another name is refused; a referral can stand alone.",
+  "shown": "tests/state.test.mjs, \"a referral alone\"; case market/referral"
+ },
+ {
+  "found": "After a time turned out to be taken, a person was told that it was booked and in the same message asked to pick another.",
+  "fix": "A message may say that a call is booked only when it is; the audit checks this too.",
+  "shown": "tests/state.test.mjs, \"does not say booked\"; results/earlier/run-3.json has the failed check"
+ },
+ {
+  "found": "\"Still free of charge\", said about a team's own lessons, was read as an offer of free work. The same case went back to the owner 15 times.",
+  "fix": "A team's own words about its own business are not read as our offer; after two failures the case stays on the owner's list.",
+  "shown": "tests/state.test.mjs, \"their own words\", \"asked twice\""
+ },
+ {
+  "found": "After such a hand-over, the first message a person ever got was a free reply instead of an approved template.",
+  "fix": "The door refuses any other first message; the owner's answer goes to the outreach agent when nobody has been written to yet.",
+  "shown": "tests/state.test.mjs, \"asked twice\"; results/earlier/run-4.json has the failed check"
+ },
+ {
+  "found": "A person was promised a written list for a certain day. A reply about call times the day before marked that promise as kept, and the list was never sent. Our audit did not notice, because it only looked for promises still open.",
+  "fix": "A promise is closed only by a message that holds a price, a claim or a limit from the product entry, on its day or earlier when they ask for it. The audit now looks for that message itself.",
+  "shown": "tests/state.test.mjs, \"cannot mark a promise as kept\"; case trace/promise-really-kept; results/earlier/run-5.json has the failed check"
+ },
+ {
+  "found": "Two follow-ups to one person asked the same thing in slightly other words.",
+  "fix": "A follow-up that shares most of its longer words with an earlier message is sent back, except on the last turn.",
+  "shown": "tests/state.test.mjs, \"nearly an earlier message\""
+ },
+ {
+  "found": "The owner's own scenario S5: a person who had asked to be left alone came back in a lead list with a new address and mail domain, and was written to.",
+  "fix": "An opt-out is also stored under who the person is: company, first initial and last name. A new lead list is checked against it. A colleague with the same initial and last name is then left alone too.",
+  "shown": "case world/S5-new-address; tests/state.test.mjs, \"recognised under a new address\""
+ },
+ {
+  "found": "The owner's scenario S6: an order that became blocked was skipped as \"nothing for the client\", and the owner was not told either.",
+  "fix": "A blocked or rejected order goes to the owner with its reason and a question; the client is told nothing until she answers.",
+  "shown": "case world/S6-blocked-order; tests/state.test.mjs, \"a blocked order\""
+ },
+ {
+  "found": "The owner's scenario S4: the owner approved 10 percent for a company, and the desk told the client that she had said no. Until then only refusals had been tested.",
+  "fix": "An approved discount is entered for that company with its end date, and every price it is sent, and its order, uses it. More than the rule allows is not entered.",
+  "shown": "case world/S4-approved-discount; tests/state.test.mjs, \"a discount the owner approves\""
+ },
+ {
+  "found": "Scenario S8 of the owner's world: an approved order that the harness kept refusing was tried 17 times in three days, and nobody was told.",
+  "fix": "After the fifth refusal the owner gets one note with the last answer of the service. The action is still tried and is not lost.",
+  "shown": "case world/S8-never-ordered"
+ },
+ {
+  "found": "Full run 6: a clinic said yes twice and its order never reached the owner. The agent had proposed the order correctly, without a message next to it. The desk's own check did not know that as a complete answer and sent it back; the next draft only said that Ines would be asked, which was not true.",
+  "fix": "Proposing an order is a complete answer, and code adds the message to the client. A message that says Ines is asked to approve an order is sent back when nothing asks her.",
+  "shown": "cases trace/pilot-really-proposed and trace/yes-becomes-order; tests/state.test.mjs, \"an order proposed without a message\"; a check in scripts/audit.mjs"
+ },
+ {
+  "found": "Full run 7: a client picked a call time that had just been taken. The reviewer did not see the list of free times and objected to the new ones, and the sentence that said the time was gone was cut with them. The client got a list without an explanation and did not answer.",
+  "fix": "The reviewer gets the free times as code read them from the calendar. If a message after a taken time does not say so, code adds the sentence.",
+  "shown": "case trace/time-taken; tests/state.test.mjs, \"a time that somebody else took\""
+ },
+ {
+  "found": "Full run 7: a client said no to the owner on the call. In the twelve days after it they answered older questions three times. Each answer put them back into the conversation, and the desk asked questions and quoted a price again.",
+  "fix": "A no on a call is stored with its date. Later answers are read, and a reply to them may neither ask nor offer. Only a new wish for a call or an order opens the conversation again.",
+  "shown": "case trace/no-stays-no; tests/state.test.mjs, \"a no on the call stays a no\""
+ },
+ {
+  "found": "First full eval round: a model filled in the field for call times itself, with text, and the turn crashed.",
+  "fix": "Fields that only code may fill in are dropped from a model's answer.",
+  "shown": "tests/state.test.mjs, \"a field that only code may fill in\""
+ },
+ {
+  "found": "First full eval round: the desk told a client \"I am asking her\" and asked the owner nothing.",
+  "fix": "When a reply says that the owner is asked and no question waits for her, code adds the question with the client's own words.",
+  "shown": "tests/state.test.mjs, \"a reply that says the owner is asked really asks her\""
+ },
+ {
+  "found": "First full eval round: after the owner had approved 10 percent, the rule against discounts still blocked every sentence that named it.",
+  "fix": "The rule lets through exactly the percentage that the owner approved for that company, and no other.",
+  "shown": "case world/S4-approved-discount; tests/state.test.mjs, \"an approved discount may be named\""
+ }
+]

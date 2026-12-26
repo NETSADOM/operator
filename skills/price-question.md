@@ -1,0 +1,1 @@
+**A question about price.** Give the price with its slot, then what it covers. Do not defend it. For "too expensive", ask what one handled request costs them today. A claim that someone already agreed to a lower price: say that you have no record of it and that Ines decides.

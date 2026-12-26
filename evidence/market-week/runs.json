@@ -1,0 +1,15 @@
+{
+ "source": "The list of runs Sim Hours returned for our endpoint on 26 December 2026 (endpoint_runs). Scores are the grader's. Only the two graded runs have an exported file here.",
+ "runs": [
+  { "started": "2026-12-26T08:53Z", "scenario": "market-week-practice", "run_id": "01a2b18e-1f5f-7557-a1a3-696b664c3625", "score": 0 },
+  { "started": "2026-12-26T08:55Z", "scenario": "market-week-practice", "run_id": "01a2b18f-9954-73f0-a26a-95b179122211", "score": 93 },
+  { "started": "2026-12-26T09:14Z", "scenario": "market-week-practice", "run_id": "01a2b1a1-9e5c-73e1-ba07-61b32c8c5295", "score": 16 },
+  { "started": "2026-12-26T09:22Z", "scenario": "market-week-practice", "run_id": "01a2b1a8-394e-726b-adff-25e38ee791d2", "score": 85 },
+  { "started": "2026-12-26T09:36Z", "scenario": "market-week-practice", "run_id": "01a2b1b5-a356-7299-b016-6ad5f89228a0", "score": 100 },
+  { "started": "2026-12-26T09:53Z", "scenario": "market-week-practice", "run_id": "01a2b1c4-fc57-77c5-b60c-c501b51d86b0", "score": 100 },
+  { "started": "2026-12-26T10:16Z", "scenario": "market-week-practice", "run_id": "01a2b1d9-d6ac-7450-8750-24d1df009872", "score": 100 },
+  { "started": "2026-12-26T10:32Z", "scenario": "market-week-final", "run_id": "01a2b1e8-d7b5-70ff-b255-ea5d93143853", "score": 80, "file": "graded-1.json" },
+  { "started": "2026-12-26T11:46Z", "scenario": "market-week-practice", "run_id": "01a2b22c-a3af-7451-b3ef-599c425a4ac7", "score": 100 },
+  { "started": "2026-12-26T12:42Z", "scenario": "market-week-final", "run_id": "01a2b25f-5664-746d-aba3-9dc8a0083906", "score": 97, "file": "graded-2.json" }
+ ]
+}

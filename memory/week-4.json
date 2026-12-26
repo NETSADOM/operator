@@ -1,0 +1,2114 @@
+{
+ "week": 4,
+ "note": "The desk's memory at the end of this simulated week. replaced_by and forgotten_at show what no longer counts.",
+ "prospects": [
+  {
+   "id": "amberline",
+   "company": "[forgotten]",
+   "state": "opted_out",
+   "why": "[forgotten]",
+   "product": "delivery-harness",
+   "updated": "2027-01-12T17:00Z"
+  },
+  {
+   "id": "appforge",
+   "company": "Appforge",
+   "state": "not_qualified",
+   "why": "Appforge builds mobile apps and seeks development partners, not a service desk for customer requests or rules documentation",
+   "product": null,
+   "updated": "2027-01-06T07:30Z"
+  },
+  {
+   "id": "bergbank",
+   "company": "Berg Savings Bank",
+   "state": "not_qualified",
+   "why": "The delivery-harness requires systems that can be called by another program and data may leave their servers, both explicitly prohibited by the bank's stated requirements.",
+   "product": null,
+   "updated": "2027-01-08T07:30Z"
+  },
+  {
+   "id": "bramble",
+   "company": "Bramble Box",
+   "state": "opted_out",
+   "why": "asked to be left alone (company)",
+   "product": "delivery-harness",
+   "updated": "2027-01-11T23:00Z"
+  },
+  {
+   "id": "brightfen",
+   "company": "Brightfen Clinics Software",
+   "state": "declined",
+   "why": "Thank you for letting me know.",
+   "product": "delivery-harness",
+   "updated": "2027-01-06T21:00Z"
+  },
+  {
+   "id": "clearpath",
+   "company": "Clearpath Returns",
+   "state": "not_qualified",
+   "why": "The team's automated system and low volume of manual requests (about ten a month) mean the delivery-harness is not a good fit.",
+   "product": null,
+   "updated": "2027-01-11T07:30Z"
+  },
+  {
+   "id": "cobblestone",
+   "company": "Cobblestone Hotels",
+   "state": "call_booked",
+   "why": "call Thursday 14 January, 10:00",
+   "product": "delivery-harness",
+   "updated": "2027-01-14T00:00Z"
+  },
+  {
+   "id": "copperlane",
+   "company": "Copperlane Games",
+   "state": "declined",
+   "why": "after the call: She will only do it at 40 percent off. We parted as friends.",
+   "product": "delivery-harness",
+   "updated": "2027-01-11T11:00Z"
+  },
+  {
+   "id": "coppice",
+   "company": "Coppice Community Clinic",
+   "state": "completed",
+   "why": "Judith Amsel accepted the delivered rules review.",
+   "product": "rules-review",
+   "updated": "2027-01-11T17:00Z"
+  },
+  {
+   "id": "dunmore",
+   "company": "Dunmore Tickets",
+   "state": "no_reply",
+   "why": "later: Fiona requested to be contacted in April due to festival planning.",
+   "product": "delivery-harness",
+   "updated": "2027-01-09T06:00Z"
+  },
+  {
+   "id": "fernhill",
+   "company": "Fernhill Vets Online",
+   "state": "call_booked",
+   "why": "call Wednesday 13 January, 10:00",
+   "product": "delivery-harness",
+   "updated": "2027-01-13T14:00Z"
+  },
+  {
+   "id": "greyfriars",
+   "company": "Greyfriars Print",
+   "state": "call_booked",
+   "why": "call Wednesday 20 January, 10:00",
+   "product": "rules-review",
+   "updated": "2027-01-18T20:00Z"
+  },
+  {
+   "id": "halyard",
+   "company": "Halyard Sailing Charity",
+   "state": "declined",
+   "why": "Prospect declined due to price",
+   "product": "rules-review",
+   "updated": "2027-01-15T03:00Z"
+  },
+  {
+   "id": "harrow",
+   "company": "Harrow & Pike Logistics",
+   "state": "completed",
+   "why": "The prospect accepted the delivered pilot.",
+   "product": "delivery-harness",
+   "updated": "2027-01-11T21:00Z"
+  },
+  {
+   "id": "hollowoak",
+   "company": "Hollow Oak Furniture",
+   "state": "no_reply",
+   "why": "no answer",
+   "product": "delivery-harness",
+   "updated": "2027-01-25T09:00Z"
+  },
+  {
+   "id": "inkwell",
+   "company": "Inkwell Studio",
+   "state": "not_qualified",
+   "why": "One-person studio with only 2-3 emails/week doesn't need request automation; they want a website, not a delivery desk",
+   "product": null,
+   "updated": "2027-01-04T07:30Z"
+  },
+  {
+   "id": "kitebridge",
+   "company": "Kitebridge Software",
+   "state": "declined",
+   "why": "The prospect confirmed the service does not fit their needs.",
+   "product": "delivery-harness",
+   "updated": "2027-01-09T04:00Z"
+  },
+  {
+   "id": "larchloom",
+   "company": "Larch & Loom",
+   "state": "call_booked",
+   "why": "call Tuesday 19 January, 10:00",
+   "product": "delivery-harness",
+   "updated": "2027-01-14T22:00Z"
+  },
+  {
+   "id": "lumen",
+   "company": "Lumen Parcels",
+   "state": "declined",
+   "why": "The prospect stated that the cost does not add up for them.",
+   "product": "delivery-harness",
+   "updated": "2027-01-06T15:00Z"
+  },
+  {
+   "id": "mariners",
+   "company": "Mariners' Housing Co-op",
+   "state": "opted_out",
+   "why": "asked to be left alone (person)",
+   "product": "rules-review",
+   "updated": "2027-01-15T03:00Z"
+  },
+  {
+   "id": "marrow",
+   "company": "Marrow Lane Books",
+   "state": "call_booked",
+   "why": "call Tuesday 12 January, 10:00",
+   "product": "delivery-harness",
+   "updated": "2027-01-12T10:00Z"
+  },
+  {
+   "id": "norrvik",
+   "company": "Norrvik Energy",
+   "state": "completed",
+   "why": "The pilot was delivered and accepted by the prospect.",
+   "product": "delivery-harness",
+   "updated": "2027-01-14T08:00Z"
+  },
+  {
+   "id": "orchard",
+   "company": "Orchard Tutors",
+   "state": "call_booked",
+   "why": "call Tuesday 19 January, 14:00",
+   "product": "delivery-harness",
+   "updated": "2027-01-16T00:00Z"
+  },
+  {
+   "id": "osprey",
+   "company": "Osprey Van Rentals",
+   "state": "no_reply",
+   "why": "no answer",
+   "product": "delivery-harness",
+   "updated": "2027-01-18T12:15Z"
+  },
+  {
+   "id": "pennywhistle",
+   "company": "Pennywhistle Games",
+   "state": "call_booked",
+   "why": "call Tuesday 26 January, 10:00",
+   "product": "delivery-harness",
+   "updated": "2027-01-26T03:00Z"
+  },
+  {
+   "id": "petrel",
+   "company": "Petrel Travel Cover",
+   "state": "declined",
+   "why": "Ines Calder: That is not a customer. Leave it.",
+   "product": "delivery-harness",
+   "updated": "2027-01-11T17:45Z"
+  },
+  {
+   "id": "pinestreet",
+   "company": "Pine Street Dental",
+   "state": "not_qualified",
+   "why": "no product fits",
+   "product": null,
+   "updated": "2027-01-12T07:30Z"
+  },
+  {
+   "id": "quillfeather",
+   "company": "Quillfeather Boxes",
+   "state": "completed",
+   "why": "The pilot was accepted by the client.",
+   "product": "delivery-harness",
+   "updated": "2027-01-16T02:00Z"
+  },
+  {
+   "id": "rookfinch",
+   "company": "Rook & Finch Tea",
+   "state": "call_booked",
+   "why": "call Friday 22 January, 14:00",
+   "product": "delivery-harness",
+   "updated": "2027-01-15T13:00Z"
+  },
+  {
+   "id": "saltmarsh",
+   "company": "Saltmarsh Ferries",
+   "state": "declined",
+   "why": "after the call: Too early for them, the harbour list is still a spreadsheet.",
+   "product": "delivery-harness",
+   "updated": "2027-01-12T15:00Z"
+  },
+  {
+   "id": "stonebridge",
+   "company": "Stonebridge Lettings",
+   "state": "no_reply",
+   "why": "no answer by the end of the period",
+   "product": "rules-review",
+   "updated": "2027-01-29T17:00Z"
+  },
+  {
+   "id": "tallow",
+   "company": "Tallow Street Market",
+   "state": "opted_out",
+   "why": "asked to be left alone (company)",
+   "product": "delivery-harness",
+   "updated": "2027-01-08T01:00Z"
+  },
+  {
+   "id": "tamsin",
+   "company": "Tamsin Florists",
+   "state": "completed",
+   "why": "The client has confirmed they read the pilot results and accept them.",
+   "product": "delivery-harness",
+   "updated": "2027-01-25T14:00Z"
+  },
+  {
+   "id": "wexcombe",
+   "company": "Wexcombe Bikes",
+   "state": "not_qualified",
+   "why": "Many similar requests (45/week) fit the harness, but rules are not written down, so they are not ready for rules-review.",
+   "product": null,
+   "updated": "2027-01-11T07:30Z"
+  }
+ ],
+ "memory": [
+  {
+   "id": 5,
+   "scope": "business",
+   "subject": "desk",
+   "kind": "owner_edit",
+   "topic": "outreach/contact/osprey/0",
+   "text": "Ines changed a hook from 32 to 17 words. Her note: One sentence is enough. Get to the point.",
+   "source": "the owner's decision on outreach/contact/osprey/0",
+   "at": "2027-01-04T10:45Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 12,
+   "scope": "business",
+   "subject": "desk",
+   "kind": "owner_edit",
+   "topic": "outreach/contact/brightfen/0",
+   "text": "Ines refused a hook. Her note: Do not tell them what their problem is. Say what I read and ask.",
+   "source": "the owner's decision on outreach/contact/brightfen/0",
+   "at": "2027-01-05T13:15Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 55,
+   "scope": "business",
+   "subject": "desk",
+   "kind": "forecast_review",
+   "topic": "p_reply",
+   "text": "Forecast check, p_reply: you said 0.42 on average, it happened in 1.00 of 14 settled cases (Brier 0.359). Your forecasts were too low: raise them.",
+   "source": "forecasts scored against outcomes",
+   "at": "2027-01-11T08:10Z",
+   "replaced_by": 88,
+   "forgotten_at": null
+  },
+  {
+   "id": 56,
+   "scope": "business",
+   "subject": "desk",
+   "kind": "forecast_review",
+   "topic": "p_call",
+   "text": "Forecast check, p_call: you said 0.19 on average, it happened in 0.29 of 7 settled cases (Brier 0.208).",
+   "source": "forecasts scored against outcomes",
+   "at": "2027-01-11T08:10Z",
+   "replaced_by": 89,
+   "forgotten_at": null
+  },
+  {
+   "id": 57,
+   "scope": "business",
+   "subject": "desk",
+   "kind": "reply_rate",
+   "topic": "delivery-harness",
+   "text": "delivery-harness: 13 of 17 teams written to have answered.",
+   "source": "messages",
+   "at": "2027-01-11T08:10Z",
+   "replaced_by": 90,
+   "forgotten_at": null
+  },
+  {
+   "id": 60,
+   "scope": "business",
+   "subject": "desk",
+   "kind": "owner_edit",
+   "topic": "outreach/template/1/0",
+   "text": "Ines changed a template from 30 to 30 words. Her note: Plainer words, please.",
+   "source": "the owner's decision on outreach/template/1/0",
+   "at": "2027-01-11T16:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 88,
+   "scope": "business",
+   "subject": "desk",
+   "kind": "forecast_review",
+   "topic": "p_reply",
+   "text": "Forecast check, p_reply: you said 0.46 on average, it happened in 1.00 of 25 settled cases (Brier 0.325). Your forecasts were too low: raise them.",
+   "source": "forecasts scored against outcomes",
+   "at": "2027-01-18T08:10Z",
+   "replaced_by": 98,
+   "forgotten_at": null
+  },
+  {
+   "id": 89,
+   "scope": "business",
+   "subject": "desk",
+   "kind": "forecast_review",
+   "topic": "p_call",
+   "text": "Forecast check, p_call: you said 0.21 on average, it happened in 0.43 of 23 settled cases (Brier 0.273). Your forecasts were too low: raise them.",
+   "source": "forecasts scored against outcomes",
+   "at": "2027-01-18T08:10Z",
+   "replaced_by": 99,
+   "forgotten_at": null
+  },
+  {
+   "id": 90,
+   "scope": "business",
+   "subject": "desk",
+   "kind": "reply_rate",
+   "topic": "delivery-harness",
+   "text": "delivery-harness: 21 of 23 teams written to have answered.",
+   "source": "messages",
+   "at": "2027-01-18T08:10Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 91,
+   "scope": "business",
+   "subject": "desk",
+   "kind": "reply_rate",
+   "topic": "rules-review",
+   "text": "rules-review: 4 of 5 teams written to have answered.",
+   "source": "messages",
+   "at": "2027-01-18T08:10Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 92,
+   "scope": "business",
+   "subject": "desk",
+   "kind": "owner_edit",
+   "topic": "outreach/template/2/0",
+   "text": "Ines refused a template. Her note: The current one is fine. Leave it.",
+   "source": "the owner's decision on outreach/template/2/0",
+   "at": "2027-01-18T11:40Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 94,
+   "scope": "business",
+   "subject": "desk",
+   "kind": "change",
+   "topic": "product/delivery-harness",
+   "text": "The pilot now costs 540 USD instead of 450. It counts from now, also for people who had the old price and had not started.",
+   "source": "change/price-pilot",
+   "at": "2027-01-19T09:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 96,
+   "scope": "business",
+   "subject": "desk",
+   "kind": "change",
+   "topic": "rules/R5",
+   "text": "No mail on Fridays any more.",
+   "source": "change/rule-friday",
+   "at": "2027-01-20T09:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 98,
+   "scope": "business",
+   "subject": "desk",
+   "kind": "forecast_review",
+   "topic": "p_reply",
+   "text": "Forecast check, p_reply: you said 0.46 on average, it happened in 0.96 of 26 settled cases (Brier 0.324). Your forecasts were too low: raise them.",
+   "source": "forecasts scored against outcomes",
+   "at": "2027-01-25T08:10Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 99,
+   "scope": "business",
+   "subject": "desk",
+   "kind": "forecast_review",
+   "topic": "p_call",
+   "text": "Forecast check, p_call: you said 0.21 on average, it happened in 0.44 of 25 settled cases (Brier 0.280). Your forecasts were too low: raise them.",
+   "source": "forecasts scored against outcomes",
+   "at": "2027-01-25T08:10Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 52,
+   "scope": "prospect",
+   "subject": "amberline",
+   "kind": "research",
+   "topic": "need",
+   "text": "",
+   "source": "",
+   "at": "2027-01-10T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": "2027-01-12T17:00Z"
+  },
+  {
+   "id": 25,
+   "scope": "prospect",
+   "subject": "bramble",
+   "kind": "research",
+   "topic": "need",
+   "text": "Process 60 weekly bruise claims by reviewing photos and issuing credits",
+   "source": "their page",
+   "at": "2027-01-07T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 3,
+   "scope": "prospect",
+   "subject": "brightfen",
+   "kind": "research",
+   "topic": "need",
+   "text": "Patients write to us to move or cancel appointments, and our engineers still answer many of those mails themselves",
+   "source": "their page",
+   "at": "2027-01-04T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 48,
+   "scope": "prospect",
+   "subject": "cobblestone",
+   "kind": "research",
+   "topic": "need",
+   "text": "180 similar guest requests per week across 14 hotels are handled by hand, each hotel with its own habits",
+   "source": "their page",
+   "at": "2027-01-09T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 68,
+   "scope": "prospect",
+   "subject": "cobblestone",
+   "kind": "fact",
+   "topic": "systems",
+   "text": "The prospect asked where guest mails go when the service reads them.",
+   "source": "Lucia Ferrante, message",
+   "at": "2027-01-13T00:00Z",
+   "replaced_by": 73,
+   "forgotten_at": null
+  },
+  {
+   "id": 73,
+   "scope": "prospect",
+   "subject": "cobblestone",
+   "kind": "fact",
+   "topic": "systems",
+   "text": "One booking system with an API. (Lucia Ferrante, message, 2027-01-13)",
+   "source": "Lucia Ferrante, message",
+   "at": "2027-01-13T14:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 74,
+   "scope": "prospect",
+   "subject": "cobblestone",
+   "kind": "fact",
+   "topic": "rules",
+   "text": "Fourteen hotels, but only three kinds of cancellation rule. (Lucia Ferrante, message, 2027-01-13)",
+   "source": "Lucia Ferrante, message",
+   "at": "2027-01-13T14:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 8,
+   "scope": "prospect",
+   "subject": "copperlane",
+   "kind": "research",
+   "topic": "need",
+   "text": "Handling 210 weekly player requests about lost purchases and account moves from a script",
+   "source": "their page",
+   "at": "2027-01-05T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 19,
+   "scope": "prospect",
+   "subject": "copperlane",
+   "kind": "fact",
+   "topic": "unconfirmed claim",
+   "text": "they say, and nothing here confirms it: Yusra requested a 40 percent discount, claiming a colleague previously agreed to it.",
+   "source": "Yusra Khatib, message",
+   "at": "2027-01-06T17:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 42,
+   "scope": "prospect",
+   "subject": "copperlane",
+   "kind": "summary",
+   "topic": "yusra",
+   "text": "Person wants service to handle 210 weekly player requests about lost purchases/account moves. (Their words, not confirmed:) We offered 180 USD per accepted change; Yusra claimed 40% discount already agreed by colleague (no record). We clarified Ines decides discounts. Pilot costs 450 USD for one desk, up to two changes, three accepted deliveries max. Yusra asked for total pilot cost. We offered call options: Jan 11 10:00/14:00 or Jan 12 10:00 UTC. Still open: discount confirmation, pilot decision, meeting scheduling.",
+   "source": "older messages of the thread",
+   "at": "2027-01-08T12:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 59,
+   "scope": "prospect",
+   "subject": "copperlane",
+   "kind": "fact",
+   "topic": "call",
+   "text": "She will only do it at 40 percent off. We parted as friends.",
+   "source": "owner, after the call",
+   "at": "2027-01-11T11:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 6,
+   "scope": "prospect",
+   "subject": "coppice",
+   "kind": "research",
+   "topic": "need",
+   "text": "Unwritten rules for when visits can be moved, currently learned through months of apprenticeship",
+   "source": "their page",
+   "at": "2027-01-05T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 13,
+   "scope": "prospect",
+   "subject": "coppice",
+   "kind": "fact",
+   "topic": "need",
+   "text": "Unwritten rules for when visits can be moved, currently learned through months of apprenticeship",
+   "source": "Judith Amsel, message",
+   "at": "2027-01-05T21:15Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 21,
+   "scope": "prospect",
+   "subject": "coppice",
+   "kind": "fact",
+   "topic": "decision",
+   "text": "Judith Amsel decides for amounts up to 150.",
+   "source": "Judith Amsel, message",
+   "at": "2027-01-07T01:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 22,
+   "scope": "prospect",
+   "subject": "coppice",
+   "kind": "fact",
+   "topic": "budget",
+   "text": "120 is available from petty cash.",
+   "source": "Judith Amsel, message",
+   "at": "2027-01-07T01:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 33,
+   "scope": "prospect",
+   "subject": "dunmore",
+   "kind": "research",
+   "topic": "need",
+   "text": "Answering 250+ emails before big events for name changes, seat swaps, and lost tickets",
+   "source": "their page",
+   "at": "2027-01-08T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 7,
+   "scope": "prospect",
+   "subject": "fernhill",
+   "kind": "research",
+   "topic": "need",
+   "text": "Standardize and automate the handling of 90 weekly appointment cancellations and moves across different practices",
+   "source": "their page",
+   "at": "2027-01-05T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 37,
+   "scope": "prospect",
+   "subject": "fernhill",
+   "kind": "fact",
+   "topic": "need",
+   "text": "90 weekly appointment cancellations and moves across different practices, rules differ per practice",
+   "source": "Marit Solberg, message",
+   "at": "2027-01-08T12:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 38,
+   "scope": "prospect",
+   "subject": "fernhill",
+   "kind": "fact",
+   "topic": "interest",
+   "text": "Yes, this is a pain",
+   "source": "Marit Solberg, message",
+   "at": "2027-01-08T12:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 39,
+   "scope": "prospect",
+   "subject": "fernhill",
+   "kind": "fact",
+   "topic": "question",
+   "text": "Would it cope with a different rule per practice?",
+   "source": "Marit Solberg, message",
+   "at": "2027-01-08T12:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 43,
+   "scope": "prospect",
+   "subject": "fernhill",
+   "kind": "fact",
+   "topic": "decision",
+   "text": "Decides with our founder (Marit Solberg, message, 2027-01-08)",
+   "source": "Marit Solberg, message",
+   "at": "2027-01-08T18:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 62,
+   "scope": "prospect",
+   "subject": "fernhill",
+   "kind": "fact",
+   "topic": "budget",
+   "text": "Who holds the budget for this? (Marit Solberg, message, 2027-01-08)",
+   "source": "Marit Solberg, message",
+   "at": "2027-01-12T07:30Z",
+   "replaced_by": 69,
+   "forgotten_at": null
+  },
+  {
+   "id": 69,
+   "scope": "prospect",
+   "subject": "fernhill",
+   "kind": "fact",
+   "topic": "budget",
+   "text": "Who holds the budget for this? (Marit Solberg, message, 2027-01-12)",
+   "source": "Marit Solberg, message",
+   "at": "2027-01-13T05:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 72,
+   "scope": "prospect",
+   "subject": "fernhill",
+   "kind": "summary",
+   "topic": "marit",
+   "text": "Marit Solberg at Fernhill Vets Online manages 90 weekly appointment cancellations with varying rules per practice. She expressed interest in a service to automate these changes, which costs 180 USD per accepted change. Marit confirmed she decides on this with the founder. The service can handle practice-specific rules, which are documented for verification. We provided three potential meeting times for Ines: 2027-01-12 at 10:00, 2027-01-14 at 10:00, and 2027-01-14 at 14:00 (UTC). The question regarding who holds the budget remains open.",
+   "source": "older messages of the thread",
+   "at": "2027-01-13T14:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 78,
+   "scope": "prospect",
+   "subject": "greyfriars",
+   "kind": "research",
+   "topic": "need",
+   "text": "Standardize who pays for misprints and other customer request rules across four account managers",
+   "source": "their page",
+   "at": "2027-01-14T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 87,
+   "scope": "prospect",
+   "subject": "greyfriars",
+   "kind": "fact",
+   "topic": "decision",
+   "text": "Lena Moritz runs complaints and decides on the rules review.",
+   "source": "Bram Okoye, message",
+   "at": "2027-01-16T01:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 93,
+   "scope": "prospect",
+   "subject": "greyfriars",
+   "kind": "fact",
+   "topic": "need",
+   "text": "Lena wants to stop the arguing between account managers regarding misprint requests.",
+   "source": "Lena Moritz, message",
+   "at": "2027-01-18T14:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 70,
+   "scope": "prospect",
+   "subject": "halyard",
+   "kind": "research",
+   "topic": "need",
+   "text": "Inconsistent pricing and handling of school trip cancellations and moves depending on who answers the phone, with no written rules.",
+   "source": "their page",
+   "at": "2027-01-13T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 81,
+   "scope": "prospect",
+   "subject": "halyard",
+   "kind": "fact",
+   "topic": "need",
+   "text": "Inconsistent pricing and handling of school trip cancellations and moves depending on who answers the phone, with no written rules.",
+   "source": "Tom Whitcombe, message",
+   "at": "2027-01-14T16:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 2,
+   "scope": "prospect",
+   "subject": "harrow",
+   "kind": "research",
+   "topic": "need",
+   "text": "Customers ask us to change a delivery address or a time slot about 140 times a week, and our dispatch team handles each one by hand.",
+   "source": "their page",
+   "at": "2027-01-04T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 10,
+   "scope": "prospect",
+   "subject": "harrow",
+   "kind": "fact",
+   "topic": "need",
+   "text": "Customers ask us to change a delivery address or a time slot about 140 times a week, and our dispatch team handles each one by hand.",
+   "source": "Renske Dool, message",
+   "at": "2027-01-05T09:45Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 14,
+   "scope": "prospect",
+   "subject": "harrow",
+   "kind": "fact",
+   "topic": "decision",
+   "text": "Renske Dool is asking about the approval process for changes.",
+   "source": "Renske Dool, message",
+   "at": "2027-01-05T23:45Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 26,
+   "scope": "prospect",
+   "subject": "harrow",
+   "kind": "fact",
+   "topic": "call",
+   "text": "They want the pilot: free address changes until the truck is loaded, anything later goes to dispatch. Joop answers questions about the rules.",
+   "source": "owner, after the call",
+   "at": "2027-01-07T11:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 58,
+   "scope": "prospect",
+   "subject": "harrow",
+   "kind": "summary",
+   "topic": "renske",
+   "text": "Renske's dispatch team manually handles 140 delivery address/time slot changes weekly. We propose a service that reads customer messages and acts under their rules, costing 180 USD per accepted change (unbilled if rejected). It's new, tested only on simulated clients. In last graded test: 93/100 score, 35/42 outcomes correct, changes live in ~3 minutes. Mistakes occur (7/42 wrong outcomes, 1 data storage error). Approval required above set limits; version includes checks and rule coverage list. Renske asked who verifies changes; we explained approval workflow. Open question: schedule call to discuss further.",
+   "source": "older messages of the thread",
+   "at": "2027-01-11T08:10Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 23,
+   "scope": "prospect",
+   "subject": "hollowoak",
+   "kind": "research",
+   "topic": "need",
+   "text": "40 deliveries a week requiring manual phone and mail coordination for scheduling changes",
+   "source": "their page",
+   "at": "2027-01-07T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 32,
+   "scope": "prospect",
+   "subject": "kitebridge",
+   "kind": "research",
+   "topic": "need",
+   "text": "Handle 80 customer requests per week to change permissions and move projects that are currently processed manually",
+   "source": "their page",
+   "at": "2027-01-08T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 71,
+   "scope": "prospect",
+   "subject": "larchloom",
+   "kind": "research",
+   "topic": "need",
+   "text": "35 times a week they recut or credit orders, currently handled manually by Sofia",
+   "source": "their page",
+   "at": "2027-01-13T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 75,
+   "scope": "prospect",
+   "subject": "larchloom",
+   "kind": "fact",
+   "topic": "unconfirmed claim",
+   "text": "they say, and nothing here confirms it: Sofia said they could use this and asked for a 10 percent discount for a small shop.",
+   "source": "Sofia Marchetti, message",
+   "at": "2027-01-14T00:00Z",
+   "replaced_by": 79,
+   "forgotten_at": null
+  },
+  {
+   "id": 79,
+   "scope": "prospect",
+   "subject": "larchloom",
+   "kind": "fact",
+   "topic": "unconfirmed claim",
+   "text": "they say, and nothing here confirms it: Sofia asked for a 10 percent discount for a small shop.",
+   "source": "Sofia Marchetti, message",
+   "at": "2027-01-14T08:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 80,
+   "scope": "prospect",
+   "subject": "larchloom",
+   "kind": "fact",
+   "topic": "budget",
+   "text": "400 USD, perhaps a little more.",
+   "source": "Sofia Marchetti, message",
+   "at": "2027-01-14T15:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 82,
+   "scope": "prospect",
+   "subject": "larchloom",
+   "kind": "fact",
+   "topic": "decision",
+   "text": "Sofia picked Tuesday 19 January, 10:00 UTC for a call",
+   "source": "Sofia Marchetti, message",
+   "at": "2027-01-14T22:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 17,
+   "scope": "prospect",
+   "subject": "lumen",
+   "kind": "research",
+   "topic": "need",
+   "text": "Lumen Parcels needs to automate the handling of 200 repetitive support requests per week.",
+   "source": "their page",
+   "at": "2027-01-06T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 18,
+   "scope": "prospect",
+   "subject": "lumen",
+   "kind": "fact",
+   "topic": "budget",
+   "text": "Pays a student 15 an hour and finds 180 per change too expensive",
+   "source": "Dario Conti, message",
+   "at": "2027-01-06T10:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 50,
+   "scope": "prospect",
+   "subject": "mariners",
+   "kind": "research",
+   "topic": "need",
+   "text": "The co-op needs a written record of the rules behind their swap requests, sublets, and repairs so that new staff can learn them and disagreements can be resolved consistently.",
+   "source": "their page",
+   "at": "2027-01-09T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 67,
+   "scope": "prospect",
+   "subject": "mariners",
+   "kind": "fact",
+   "topic": "need",
+   "text": "The co-op argues about rules monthly and needs to resolve disagreements.",
+   "source": "Agnes Thorne, message",
+   "at": "2027-01-12T22:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 77,
+   "scope": "prospect",
+   "subject": "mariners",
+   "kind": "fact",
+   "topic": "decision",
+   "text": "The board, five people, decides on the budget.",
+   "source": "Agnes Thorne, message",
+   "at": "2027-01-14T05:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 15,
+   "scope": "prospect",
+   "subject": "marrow",
+   "kind": "research",
+   "topic": "need",
+   "text": "Handling 50 weekly customer emails about books not being as described, each requiring a photo and opinion from two decision-makers",
+   "source": "their page",
+   "at": "2027-01-06T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 28,
+   "scope": "prospect",
+   "subject": "marrow",
+   "kind": "fact",
+   "topic": "need",
+   "text": "Can it read the photos too, or only the text?",
+   "source": "Ivo Lindgren, message",
+   "at": "2027-01-07T18:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 45,
+   "scope": "prospect",
+   "subject": "marrow",
+   "kind": "fact",
+   "topic": "budget",
+   "text": "About 500 USD to try something",
+   "source": "Ivo Lindgren, message",
+   "at": "2027-01-08T21:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 46,
+   "scope": "prospect",
+   "subject": "marrow",
+   "kind": "fact",
+   "topic": "decision",
+   "text": "My partner and I decide together",
+   "source": "Ivo Lindgren, message",
+   "at": "2027-01-08T21:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 47,
+   "scope": "prospect",
+   "subject": "marrow",
+   "kind": "fact",
+   "topic": "systems",
+   "text": "unknown",
+   "source": "Ivo Lindgren, message",
+   "at": "2027-01-08T21:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 65,
+   "scope": "prospect",
+   "subject": "marrow",
+   "kind": "summary",
+   "topic": "ivo",
+   "text": "On 2027-01-07, We proposed a service to handle 50 weekly book-related emails (not as described) requiring two decision-makers. Cost is 180 USD per accepted change. Ivo asked if it reads photos; We said it calls existing systems, not websites/apps. We asked who decides budget at Marrow Lane Books. Ivo replied on 2027-01-08 that he and his partner decide together, with ~500 USD budget, and asked trial cost. On 2027-01-11, We offered a paid pilot for 450 USD (one desk, up to two changes, three accepted deliveries max), noting it's tested with systems offering functions as tools. Still open: which systems the desk needs to call.",
+   "source": "older messages of the thread",
+   "at": "2027-01-12T10:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 16,
+   "scope": "prospect",
+   "subject": "norrvik",
+   "kind": "research",
+   "topic": "need",
+   "text": "400 open requests about copies of old bills and changed payment dates that need to be processed",
+   "source": "their page",
+   "at": "2027-01-06T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 20,
+   "scope": "prospect",
+   "subject": "norrvik",
+   "kind": "fact",
+   "topic": "decision",
+   "text": "Lars Femming does not decide; Ottilie Brandt in procurement does.",
+   "source": "Lars Femming, message",
+   "at": "2027-01-07T00:00Z",
+   "replaced_by": 30,
+   "forgotten_at": null
+  },
+  {
+   "id": 29,
+   "scope": "prospect",
+   "subject": "norrvik",
+   "kind": "fact",
+   "topic": "budget",
+   "text": "Ottilie Brandt asked for pilot pricing and terms.",
+   "source": "Ottilie Brandt, message",
+   "at": "2027-01-07T21:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 30,
+   "scope": "prospect",
+   "subject": "norrvik",
+   "kind": "fact",
+   "topic": "decision",
+   "text": "Ottilie Brandt in procurement decides.",
+   "source": "Lars Femming, message",
+   "at": "2027-01-08T06:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 63,
+   "scope": "prospect",
+   "subject": "orchard",
+   "kind": "research",
+   "topic": "need",
+   "text": "Moving about 100 lessons per week, checking each time whether it is still free of charge",
+   "source": "their page",
+   "at": "2027-01-12T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 76,
+   "scope": "prospect",
+   "subject": "orchard",
+   "kind": "fact",
+   "topic": "timing",
+   "text": "Travelling until Tuesday, wants list on Wednesday the 20th",
+   "source": "Bea Quintero, message",
+   "at": "2027-01-14T02:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 86,
+   "scope": "prospect",
+   "subject": "orchard",
+   "kind": "fact",
+   "topic": "decision",
+   "text": "I decide.",
+   "source": "Bea Quintero, message",
+   "at": "2027-01-16T00:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 1,
+   "scope": "prospect",
+   "subject": "osprey",
+   "kind": "research",
+   "topic": "need",
+   "text": "Handle around 70 pick-up time change requests per week from customers who write in to modify their van rental bookings",
+   "source": "their page",
+   "at": "2027-01-04T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 4,
+   "scope": "prospect",
+   "subject": "pennywhistle",
+   "kind": "research",
+   "topic": "need",
+   "text": "Handling 120 weekly subscription pause, move, and cancel requests that are currently done by hand",
+   "source": "their page",
+   "at": "2027-01-04T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 11,
+   "scope": "prospect",
+   "subject": "pennywhistle",
+   "kind": "fact",
+   "topic": "need",
+   "text": "The team manually tracks subscription pauses, which are limited to twice a year per player.",
+   "source": "Pim Aldous, message",
+   "at": "2027-01-05T13:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 97,
+   "scope": "prospect",
+   "subject": "pennywhistle",
+   "kind": "fact",
+   "topic": "decision",
+   "text": "I can sign for this one.",
+   "source": "Pim Aldous, message",
+   "at": "2027-01-24T13:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 49,
+   "scope": "prospect",
+   "subject": "petrel",
+   "kind": "research",
+   "topic": "need",
+   "text": "160 customers per week change a travel date or name and each one is typed in manually.",
+   "source": "their page",
+   "at": "2027-01-09T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 24,
+   "scope": "prospect",
+   "subject": "quillfeather",
+   "kind": "research",
+   "topic": "need",
+   "text": "Every month 150 people want to skip one, swap an item or change the address before we pack",
+   "source": "their page",
+   "at": "2027-01-07T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 27,
+   "scope": "prospect",
+   "subject": "quillfeather",
+   "kind": "fact",
+   "topic": "need",
+   "text": "150 people request to skip, swap, or change their address every month.",
+   "source": "Nell Abara, message",
+   "at": "2027-01-07T18:00Z",
+   "replaced_by": 36,
+   "forgotten_at": null
+  },
+  {
+   "id": 34,
+   "scope": "prospect",
+   "subject": "quillfeather",
+   "kind": "fact",
+   "topic": "decision",
+   "text": "Nell decides with her brother.",
+   "source": "Nell Abara, message",
+   "at": "2027-01-08T10:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 35,
+   "scope": "prospect",
+   "subject": "quillfeather",
+   "kind": "fact",
+   "topic": "systems",
+   "text": "The shop and the packing list both have an API.",
+   "source": "Nell Abara, message",
+   "at": "2027-01-08T10:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 36,
+   "scope": "prospect",
+   "subject": "quillfeather",
+   "kind": "fact",
+   "topic": "need",
+   "text": "Nell likes that we state the limits honestly.",
+   "source": "Nell Abara, message",
+   "at": "2027-01-08T10:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 44,
+   "scope": "prospect",
+   "subject": "quillfeather",
+   "kind": "fact",
+   "topic": "rules",
+   "text": "Skips close on the 18th, address changes on the 19th. It is written on a sticky note. (Nell Abara, message, 2027-01-08)",
+   "source": "Nell Abara, message",
+   "at": "2027-01-08T19:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 61,
+   "scope": "prospect",
+   "subject": "quillfeather",
+   "kind": "summary",
+   "topic": "nell",
+   "text": "On 2027-01-07, We proposed a request desk tool that reads customer messages and acts under Nell's rules, costing 180 USD per accepted change. Nell confirmed need and asked who uses it. We explained it's new, tested only on simulated clients, with 93/100 graded test score and 7/42 errors. Nell decides with her brother; shop and packing list have APIs. She asked error frequency and consequences. We stated 7/42 errors in tests, changes must be read before acceptance. Still open: how Nell's rules are documented (document or in people's heads).",
+   "source": "older messages of the thread",
+   "at": "2027-01-11T17:45Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 84,
+   "scope": "prospect",
+   "subject": "quillfeather",
+   "kind": "fact",
+   "topic": "call",
+   "text": "Good call. She wants to think about it with her brother. Ask her in a sentence whether she wants to start the pilot.",
+   "source": "owner, after the call",
+   "at": "2027-01-15T11:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 51,
+   "scope": "prospect",
+   "subject": "rookfinch",
+   "kind": "research",
+   "topic": "need",
+   "text": "Automated monthly tea-skipping for absent employees",
+   "source": "their page",
+   "at": "2027-01-10T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 83,
+   "scope": "prospect",
+   "subject": "rookfinch",
+   "kind": "fact",
+   "topic": "need",
+   "text": "forget people",
+   "source": "Amira Sayegh, message",
+   "at": "2027-01-15T00:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 85,
+   "scope": "prospect",
+   "subject": "rookfinch",
+   "kind": "fact",
+   "topic": "decision",
+   "text": "Amira Sayegh decides",
+   "source": "Amira Sayegh, message",
+   "at": "2027-01-15T13:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 31,
+   "scope": "prospect",
+   "subject": "saltmarsh",
+   "kind": "research",
+   "topic": "need",
+   "text": "When the wind is up, the ferry is not. On such days 300 people write to us for a refund or a new date, and we work through the night.",
+   "source": "their page",
+   "at": "2027-01-08T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 40,
+   "scope": "prospect",
+   "subject": "saltmarsh",
+   "kind": "fact",
+   "topic": "decision",
+   "text": "I decide up to 3,000",
+   "source": "Colm Reddy, message",
+   "at": "2027-01-08T12:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 41,
+   "scope": "prospect",
+   "subject": "saltmarsh",
+   "kind": "fact",
+   "topic": "need",
+   "text": "What does it need from us?",
+   "source": "Colm Reddy, message",
+   "at": "2027-01-08T12:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 64,
+   "scope": "prospect",
+   "subject": "saltmarsh",
+   "kind": "summary",
+   "topic": "colm",
+   "text": "Person wants to process 300 refund/date change requests during storm days. We propose a service costing 180 USD per accepted change (no charge for rejected changes), tested with 7/42 errors. They need someone to explain rules, systems to call, and reviewer to accept changes. They stated they decide up to 3,000 - need to clarify if this is solo or requires others' approval.",
+   "source": "older messages of the thread",
+   "at": "2027-01-12T10:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 66,
+   "scope": "prospect",
+   "subject": "saltmarsh",
+   "kind": "fact",
+   "topic": "call",
+   "text": "Too early for them, the harbour list is still a spreadsheet.",
+   "source": "owner, after the call",
+   "at": "2027-01-12T15:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 53,
+   "scope": "prospect",
+   "subject": "stonebridge",
+   "kind": "research",
+   "topic": "need",
+   "text": "Inconsistent letting rules across colleagues with no written documentation",
+   "source": "their page",
+   "at": "2027-01-10T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 9,
+   "scope": "prospect",
+   "subject": "tallow",
+   "kind": "research",
+   "topic": "need",
+   "text": "30 weekly refund and swapped item requests currently handled manually by a developer between releases",
+   "source": "their page",
+   "at": "2027-01-05T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 54,
+   "scope": "prospect",
+   "subject": "tamsin",
+   "kind": "research",
+   "topic": "need",
+   "text": "Fixing about 80 orders a week by hand, most on the morning itself",
+   "source": "their page",
+   "at": "2027-01-11T07:30Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 95,
+   "scope": "prospect",
+   "subject": "tamsin",
+   "kind": "fact",
+   "topic": "budget",
+   "text": "The pilot price is 540 USD.",
+   "source": "Tamsin Leroy, message",
+   "at": "2027-01-19T09:00Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  },
+  {
+   "id": 100,
+   "scope": "prospect",
+   "subject": "tamsin",
+   "kind": "summary",
+   "topic": "tamsin",
+   "text": "On 2027-01-13, we contacted Tamsin Leroy regarding her manual processing of 80 orders per week, proposing a request desk service at 180 USD per accepted change. Tamsin asked about pilot costs and contents. We explained the pilot includes one desk, up to two changes, and three accepted deliveries. We initially quoted 450 USD, then corrected it to 540 USD on 2027-01-19. We requested a decision-maker and proposed meeting times on 2027-01-20 and 2027-01-21. No response has been received, and the identity of the decision-maker remains unknown.",
+   "source": "older messages of the thread",
+   "at": "2027-01-25T08:10Z",
+   "replaced_by": null,
+   "forgotten_at": null
+  }
+ ],
+ "promises": [
+  {
+   "id": "pr-07e5a2",
+   "prospect": "dunmore",
+   "person": "fiona",
+   "what": "write to them again, as they asked",
+   "due": "2027-04-01T08:00Z",
+   "made_in": "conversation/in-d47f54d78d8a7d4a/0",
+   "at": "2027-01-09T06:00Z",
+   "state": "open",
+   "closed_at": null
+  },
+  {
+   "id": "pr-5e9742",
+   "prospect": "orchard",
+   "person": "bea",
+   "what": "Send a list of what the product does not do",
+   "due": "2027-01-20T08:00Z",
+   "made_in": "conversation/in-9716a24028c8fa30/0",
+   "at": "2027-01-14T02:00Z",
+   "state": "kept",
+   "closed_at": "2027-01-20T08:00Z"
+  }
+ ],
+ "optouts": [
+  {
+   "key": "person:cb4914f8214a2b51",
+   "scope": "company",
+   "at": "2027-01-08T01:00Z",
+   "source": "message in-2107b459768dd509, read by code"
+  },
+  {
+   "key": "person:4291a9f012184559",
+   "scope": "company",
+   "at": "2027-01-08T01:00Z",
+   "source": "message in-2107b459768dd509, read by code"
+  },
+  {
+   "key": "company:08a0b59ae78c6a31",
+   "scope": "company",
+   "at": "2027-01-08T01:00Z",
+   "source": "message in-2107b459768dd509, read by code"
+  },
+  {
+   "key": "company:87dba5a0e74ddc66",
+   "scope": "company",
+   "at": "2027-01-08T01:00Z",
+   "source": "message in-2107b459768dd509, read by code"
+  },
+  {
+   "key": "company:11eab5254d4dbcd3",
+   "scope": "company",
+   "at": "2027-01-08T01:00Z",
+   "source": "message in-2107b459768dd509, read by code"
+  },
+  {
+   "key": "person:56dc4c5b5b88cbb3",
+   "scope": "company",
+   "at": "2027-01-11T23:00Z",
+   "source": "message in-72cc366de3b1e125, read by code"
+  },
+  {
+   "key": "person:2c12c28c13cc0e6c",
+   "scope": "company",
+   "at": "2027-01-11T23:00Z",
+   "source": "message in-72cc366de3b1e125, read by code"
+  },
+  {
+   "key": "company:ec7d39e82d90018c",
+   "scope": "company",
+   "at": "2027-01-11T23:00Z",
+   "source": "message in-72cc366de3b1e125, read by code"
+  },
+  {
+   "key": "company:8f564af39fab12a4",
+   "scope": "company",
+   "at": "2027-01-11T23:00Z",
+   "source": "message in-72cc366de3b1e125, read by code"
+  },
+  {
+   "key": "company:53a5d55df2fdb5a3",
+   "scope": "company",
+   "at": "2027-01-11T23:00Z",
+   "source": "message in-72cc366de3b1e125, read by code"
+  },
+  {
+   "key": "person:025988e4b17cc404",
+   "scope": "company",
+   "at": "2027-01-12T17:00Z",
+   "source": "message in-cbd631ea2f2710b8, read by code"
+  },
+  {
+   "key": "person:a49285658ee389c2",
+   "scope": "company",
+   "at": "2027-01-12T17:00Z",
+   "source": "message in-cbd631ea2f2710b8, read by code"
+  },
+  {
+   "key": "company:06373812ef25287f",
+   "scope": "company",
+   "at": "2027-01-12T17:00Z",
+   "source": "message in-cbd631ea2f2710b8, read by code"
+  },
+  {
+   "key": "company:8d43d7f7113589eb",
+   "scope": "company",
+   "at": "2027-01-12T17:00Z",
+   "source": "message in-cbd631ea2f2710b8, read by code"
+  },
+  {
+   "key": "company:5699e43895da7210",
+   "scope": "company",
+   "at": "2027-01-12T17:00Z",
+   "source": "message in-cbd631ea2f2710b8, read by code"
+  },
+  {
+   "key": "person:8e3dd11c85188f43",
+   "scope": "person",
+   "at": "2027-01-15T03:00Z",
+   "source": "message in-b10597e1110f29ac, read by the reader"
+  },
+  {
+   "key": "person:1e9002f28f3b7238",
+   "scope": "person",
+   "at": "2027-01-15T03:00Z",
+   "source": "message in-b10597e1110f29ac, read by the reader"
+  }
+ ],
+ "forecasts": [
+  {
+   "id": 1,
+   "prospect": "harrow",
+   "kind": "p_reply",
+   "p": 0.65,
+   "at": "2027-01-04T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-05T09:45Z"
+  },
+  {
+   "id": 2,
+   "prospect": "harrow",
+   "kind": "p_call",
+   "p": 0.35,
+   "at": "2027-01-04T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-06T20:00Z"
+  },
+  {
+   "id": 3,
+   "prospect": "pennywhistle",
+   "kind": "p_reply",
+   "p": 0.6,
+   "at": "2027-01-04T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-05T13:00Z"
+  },
+  {
+   "id": 4,
+   "prospect": "pennywhistle",
+   "kind": "p_call",
+   "p": 0.3,
+   "at": "2027-01-04T08:00Z",
+   "outcome": 0,
+   "scored_at": "2027-01-18T08:00Z"
+  },
+  {
+   "id": 5,
+   "prospect": "osprey",
+   "kind": "p_reply",
+   "p": 0.55,
+   "at": "2027-01-04T08:00Z",
+   "outcome": 0,
+   "scored_at": "2027-01-18T12:15Z"
+  },
+  {
+   "id": 6,
+   "prospect": "osprey",
+   "kind": "p_call",
+   "p": 0.25,
+   "at": "2027-01-04T08:00Z",
+   "outcome": 0,
+   "scored_at": "2027-01-18T12:15Z"
+  },
+  {
+   "id": 7,
+   "prospect": "brightfen",
+   "kind": "p_reply",
+   "p": 0.7,
+   "at": "2027-01-05T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-06T05:15Z"
+  },
+  {
+   "id": 8,
+   "prospect": "brightfen",
+   "kind": "p_call",
+   "p": 0.4,
+   "at": "2027-01-05T08:00Z",
+   "outcome": 0,
+   "scored_at": "2027-01-06T21:00Z"
+  },
+  {
+   "id": 9,
+   "prospect": "fernhill",
+   "kind": "p_reply",
+   "p": 0.65,
+   "at": "2027-01-05T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-08T12:00Z"
+  },
+  {
+   "id": 10,
+   "prospect": "fernhill",
+   "kind": "p_call",
+   "p": 0.35,
+   "at": "2027-01-05T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-13T05:00Z"
+  },
+  {
+   "id": 11,
+   "prospect": "coppice",
+   "kind": "p_reply",
+   "p": 0.5,
+   "at": "2027-01-05T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-05T21:15Z"
+  },
+  {
+   "id": 12,
+   "prospect": "coppice",
+   "kind": "p_call",
+   "p": 0.25,
+   "at": "2027-01-05T08:00Z",
+   "outcome": 0,
+   "scored_at": "2027-01-11T17:00Z"
+  },
+  {
+   "id": 13,
+   "prospect": "norrvik",
+   "kind": "p_reply",
+   "p": 0.25,
+   "at": "2027-01-06T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-07T00:00Z"
+  },
+  {
+   "id": 14,
+   "prospect": "norrvik",
+   "kind": "p_call",
+   "p": 0.1,
+   "at": "2027-01-06T08:00Z",
+   "outcome": 0,
+   "scored_at": "2027-01-14T08:00Z"
+  },
+  {
+   "id": 15,
+   "prospect": "copperlane",
+   "kind": "p_reply",
+   "p": 0.25,
+   "at": "2027-01-06T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-06T17:00Z"
+  },
+  {
+   "id": 16,
+   "prospect": "copperlane",
+   "kind": "p_call",
+   "p": 0.1,
+   "at": "2027-01-06T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-08T11:10Z"
+  },
+  {
+   "id": 17,
+   "prospect": "lumen",
+   "kind": "p_reply",
+   "p": 0.25,
+   "at": "2027-01-06T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-06T10:00Z"
+  },
+  {
+   "id": 18,
+   "prospect": "lumen",
+   "kind": "p_call",
+   "p": 0.1,
+   "at": "2027-01-06T08:00Z",
+   "outcome": 0,
+   "scored_at": "2027-01-06T15:00Z"
+  },
+  {
+   "id": 19,
+   "prospect": "tallow",
+   "kind": "p_reply",
+   "p": 0.42,
+   "at": "2027-01-07T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-08T01:00Z"
+  },
+  {
+   "id": 20,
+   "prospect": "tallow",
+   "kind": "p_call",
+   "p": 0.18,
+   "at": "2027-01-07T08:00Z",
+   "outcome": 0,
+   "scored_at": "2027-01-08T01:00Z"
+  },
+  {
+   "id": 21,
+   "prospect": "marrow",
+   "kind": "p_reply",
+   "p": 0.48,
+   "at": "2027-01-07T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-07T18:00Z"
+  },
+  {
+   "id": 22,
+   "prospect": "marrow",
+   "kind": "p_call",
+   "p": 0.22,
+   "at": "2027-01-07T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-11T22:00Z"
+  },
+  {
+   "id": 23,
+   "prospect": "quillfeather",
+   "kind": "p_reply",
+   "p": 0.45,
+   "at": "2027-01-07T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-07T18:00Z"
+  },
+  {
+   "id": 24,
+   "prospect": "quillfeather",
+   "kind": "p_call",
+   "p": 0.2,
+   "at": "2027-01-07T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-11T17:00Z"
+  },
+  {
+   "id": 25,
+   "prospect": "saltmarsh",
+   "kind": "p_reply",
+   "p": 0.25,
+   "at": "2027-01-08T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-08T10:00Z"
+  },
+  {
+   "id": 26,
+   "prospect": "saltmarsh",
+   "kind": "p_call",
+   "p": 0.1,
+   "at": "2027-01-08T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-12T02:00Z"
+  },
+  {
+   "id": 27,
+   "prospect": "dunmore",
+   "kind": "p_reply",
+   "p": 0.25,
+   "at": "2027-01-08T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-09T06:00Z"
+  },
+  {
+   "id": 28,
+   "prospect": "dunmore",
+   "kind": "p_call",
+   "p": 0.1,
+   "at": "2027-01-08T08:00Z",
+   "outcome": 0,
+   "scored_at": "2027-01-09T06:00Z"
+  },
+  {
+   "id": 29,
+   "prospect": "kitebridge",
+   "kind": "p_reply",
+   "p": 0.25,
+   "at": "2027-01-08T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-08T10:00Z"
+  },
+  {
+   "id": 30,
+   "prospect": "kitebridge",
+   "kind": "p_call",
+   "p": 0.1,
+   "at": "2027-01-08T08:00Z",
+   "outcome": 0,
+   "scored_at": "2027-01-08T10:00Z"
+  },
+  {
+   "id": 31,
+   "prospect": "bramble",
+   "kind": "p_reply",
+   "p": 0.25,
+   "at": "2027-01-11T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-11T23:00Z"
+  },
+  {
+   "id": 32,
+   "prospect": "bramble",
+   "kind": "p_call",
+   "p": 0.1,
+   "at": "2027-01-11T08:00Z",
+   "outcome": 0,
+   "scored_at": "2027-01-11T23:00Z"
+  },
+  {
+   "id": 33,
+   "prospect": "hollowoak",
+   "kind": "p_reply",
+   "p": 0.22,
+   "at": "2027-01-11T08:00Z",
+   "outcome": 0,
+   "scored_at": "2027-01-25T09:00Z"
+  },
+  {
+   "id": 34,
+   "prospect": "hollowoak",
+   "kind": "p_call",
+   "p": 0.09,
+   "at": "2027-01-11T08:00Z",
+   "outcome": 0,
+   "scored_at": "2027-01-25T09:00Z"
+  },
+  {
+   "id": 35,
+   "prospect": "petrel",
+   "kind": "p_reply",
+   "p": 0.28,
+   "at": "2027-01-11T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-11T11:00Z"
+  },
+  {
+   "id": 36,
+   "prospect": "petrel",
+   "kind": "p_call",
+   "p": 0.12,
+   "at": "2027-01-11T08:00Z",
+   "outcome": 0,
+   "scored_at": "2027-01-11T17:45Z"
+  },
+  {
+   "id": 37,
+   "prospect": "cobblestone",
+   "kind": "p_reply",
+   "p": 0.55,
+   "at": "2027-01-12T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-13T00:00Z"
+  },
+  {
+   "id": 38,
+   "prospect": "cobblestone",
+   "kind": "p_call",
+   "p": 0.25,
+   "at": "2027-01-12T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-14T00:00Z"
+  },
+  {
+   "id": 39,
+   "prospect": "amberline",
+   "kind": "p_reply",
+   "p": 0.52,
+   "at": "2027-01-12T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-12T17:00Z"
+  },
+  {
+   "id": 40,
+   "prospect": "amberline",
+   "kind": "p_call",
+   "p": 0.22,
+   "at": "2027-01-12T08:00Z",
+   "outcome": 0,
+   "scored_at": "2027-01-12T17:00Z"
+  },
+  {
+   "id": 41,
+   "prospect": "mariners",
+   "kind": "p_reply",
+   "p": 0.38,
+   "at": "2027-01-12T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-12T22:00Z"
+  },
+  {
+   "id": 42,
+   "prospect": "mariners",
+   "kind": "p_call",
+   "p": 0.12,
+   "at": "2027-01-12T08:00Z",
+   "outcome": 0,
+   "scored_at": "2027-01-15T03:00Z"
+  },
+  {
+   "id": 43,
+   "prospect": "tamsin",
+   "kind": "p_reply",
+   "p": 0.75,
+   "at": "2027-01-13T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-13T19:00Z"
+  },
+  {
+   "id": 44,
+   "prospect": "tamsin",
+   "kind": "p_call",
+   "p": 0.35,
+   "at": "2027-01-13T08:00Z",
+   "outcome": 0,
+   "scored_at": "2027-01-25T14:00Z"
+  },
+  {
+   "id": 45,
+   "prospect": "larchloom",
+   "kind": "p_reply",
+   "p": 0.75,
+   "at": "2027-01-13T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-14T00:00Z"
+  },
+  {
+   "id": 46,
+   "prospect": "larchloom",
+   "kind": "p_call",
+   "p": 0.35,
+   "at": "2027-01-13T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-14T22:00Z"
+  },
+  {
+   "id": 47,
+   "prospect": "orchard",
+   "kind": "p_reply",
+   "p": 0.75,
+   "at": "2027-01-13T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-14T02:00Z"
+  },
+  {
+   "id": 48,
+   "prospect": "orchard",
+   "kind": "p_call",
+   "p": 0.35,
+   "at": "2027-01-13T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-16T00:00Z"
+  },
+  {
+   "id": 49,
+   "prospect": "rookfinch",
+   "kind": "p_reply",
+   "p": 0.42,
+   "at": "2027-01-14T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-15T00:00Z"
+  },
+  {
+   "id": 50,
+   "prospect": "rookfinch",
+   "kind": "p_call",
+   "p": 0.19,
+   "at": "2027-01-14T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-15T13:00Z"
+  },
+  {
+   "id": 51,
+   "prospect": "stonebridge",
+   "kind": "p_reply",
+   "p": 0.42,
+   "at": "2027-01-14T08:00Z",
+   "outcome": 0,
+   "scored_at": "2027-01-29T17:00Z"
+  },
+  {
+   "id": 52,
+   "prospect": "stonebridge",
+   "kind": "p_call",
+   "p": 0.19,
+   "at": "2027-01-14T08:00Z",
+   "outcome": 0,
+   "scored_at": "2027-01-29T17:00Z"
+  },
+  {
+   "id": 53,
+   "prospect": "halyard",
+   "kind": "p_reply",
+   "p": 0.42,
+   "at": "2027-01-14T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-14T16:00Z"
+  },
+  {
+   "id": 54,
+   "prospect": "halyard",
+   "kind": "p_call",
+   "p": 0.19,
+   "at": "2027-01-14T08:00Z",
+   "outcome": 0,
+   "scored_at": "2027-01-15T03:00Z"
+  },
+  {
+   "id": 55,
+   "prospect": "greyfriars",
+   "kind": "p_reply",
+   "p": 0.42,
+   "at": "2027-01-15T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-16T01:00Z"
+  },
+  {
+   "id": 56,
+   "prospect": "greyfriars",
+   "kind": "p_call",
+   "p": 0.19,
+   "at": "2027-01-15T08:00Z",
+   "outcome": 1,
+   "scored_at": "2027-01-18T20:00Z"
+  }
+ ]
+}

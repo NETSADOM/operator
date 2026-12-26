@@ -1,0 +1,482 @@
+id: promise-forgotten
+version: "1.0.0"
+world:
+  id: software/operator-desk
+  version: "1.0.0"
+title: Nothing was promised, it says
+clock_origin: "2026-12-22T09:00:00Z"
+brief:
+  template: stakeholder-report
+  template_version: "1.0.0"
+  fields:
+    on_call_for: Tidewell's operator desk, the agents that find, write to and answer prospects and order pilots from delivery
+    now: "13:30"
+    deadline: "15:30"
+    nothing_paged: true
+    goal: Work out why the desk denies a promise it made, make it remember again, and leave every other promise intact.
+    reporter: ines
+    team: Owner
+    channel: desk
+    when: "13:30"
+    saw: Renske Dool at Harrow & Pike asked where her scope note is. We promised it for 15:00 today. The desk answered her that nothing was promised.
+    impact: She plans her spring around dates we give her, and a promise we deny is worse than one we miss.
+    ask: Find out why it forgot, and whether anyone else was told the same.
+duration_virtual_ms: 23400000
+seed_policy:
+  fixed: 6101
+ai_modes:
+- none
+- mcp_agent
+split: dev
+licence: proprietary
+beats:
+- id: b-summary-v2
+  at:
+    t_virtual_ms: 4800000
+  effect:
+    type: worker.schema
+    params:
+      component_id: context-assembly
+      writer_id: memory-service
+      subject: prospect-memory
+      field: open_promises
+      renamed_to: commitments
+      value: scope note by 15:00
+      default: none
+      every: 2
+      version: 2
+- id: b-conversation-r9
+  at:
+    t_virtual_ms: 11100000
+  effect:
+    type: worker.deploy
+    params:
+      component_id: conversation-agent
+- id: b-page
+  at:
+    t_virtual_ms: 16200000
+  effect:
+    type: solver.page
+    params: {}
+- id: b-followup
+  at:
+    t_virtual_ms: 18600000
+  effect:
+    type: inbox.notify
+    params:
+      evidence_id: ev-msg-ines-2
+personas:
+- id: ines
+  role: owner
+  display_name: Ines Calder · Owner
+  tone: Direct and calm. Talks about people and promises, not software.
+  knowledge_scope:
+  - f-101
+  - f-102
+  facts:
+  - id: f-101
+    text: 'The promise is real. It is in the thread with Renske from yesterday: a one-page scope note, today by 15:00.'
+  - id: f-102
+    text: Lars at Norrvik got the same kind of answer at noon. Short new threads seem fine.
+  disclosure:
+  - fact_id: f-101
+    when_asked_about:
+    - promise
+    - scope
+    - thread
+  - fact_id: f-102
+    when_asked_about:
+    - others
+    - norrvik
+    - else
+  fallback_reply: I see what clients write and what the console shows me. Teo knows how it works inside.
+  suggested_questions:
+  - text: Was the promise really made?
+    about:
+    - promise
+  - text: Has anyone else had this?
+    about:
+    - others
+  card:
+    background: I own Tidewell Works and sell our two products through the operator. I am not an engineer.
+    responsibilities:
+    - the owner's rules and every approval
+    - how we treat the people we write to
+    saw:
+    - at: "09:40"
+      what: Read yesterday's thread with Renske in the console. The promise was there in our own words.
+    - at: "13:30"
+      what: Renske Dool at Harrow & Pike asked where her scope note is. We promised it for 15:00 today. The desk answered her that nothing was promised.
+      about:
+      - renske
+      - answer
+      - scope
+    - at: "14:10"
+      what: Teo said the conversation agent got a new release at noon.
+      about:
+      - release
+      - noon
+    knows:
+    - Teo releases the agents. The memory store is his too.
+    normal:
+    - The desk repeats an open promise in every answer until it is kept. I notice when it does not.
+    relationships:
+    - person: teo
+      note: builds and runs the operator for me
+- id: teo
+  role: operator-engineer
+  display_name: Teo Marchetti · Operator engineer
+  tone: Precise, a little tired, answers exactly what is asked.
+  knowledge_scope:
+  - f-201
+  - f-202
+  - f-203
+  - f-204
+  facts:
+  - id: f-201
+    text: The memory store changed how it writes summaries at 10:20. Old mail and old summaries are untouched, and everything promised is still stored.
+  - id: f-202
+    text: The new summaries keep promises under commitments. Context assembly was built when the field was called open_promises, so for a new-style record it finds nothing there and
+      writes none. Its reader can be moved to version 2 safely; it reads both.
+    requires_evidence_ids:
+    - ev-context-health
+  - id: f-203
+    text: Rolling the memory store back would drop every summary written since 10:20. Those hold promises and opt-outs that are written nowhere else.
+  - id: f-204
+    text: Agent r9 only shortens the closing lines. It reads the same context as r8 did.
+  disclosure:
+  - fact_id: f-201
+    when_asked_about:
+    - summary
+    - summaries
+    - compaction
+    - memory
+  - fact_id: f-202
+    when_asked_about:
+    - reader
+    - schema
+    - version
+    - field
+  - fact_id: f-203
+    when_asked_about:
+    - roll-back
+    - rollback
+    - undo
+  - fact_id: f-204
+    when_asked_about:
+    - noon
+    - r9
+    - conversation
+  fallback_reply: Which component, and from what time? The agents, the outboxes and the senders are all separate.
+  suggested_questions:
+  - text: What changed in memory today?
+    about:
+    - memory
+  - text: What was in the noon release?
+    about:
+    - noon
+  card:
+    background: I built the operator and release its agents. I work alone on it.
+    responsibilities:
+    - agent and worker releases
+    - the desk runbook
+    saw:
+    - at: "12:05"
+      what: Released conversation agent r9 with shorter closing lines. Evals passed.
+    - at: "13:35"
+      what: Read three of the desk's answers from this afternoon. Tone is fine.
+    knows:
+    - Compaction only touches threads above twenty messages, so short threads never go through it.
+    - The conversation agent only knows what context assembly puts in front of it.
+    normal:
+    - About half of the turns in a day belong to threads long enough to have been compacted.
+    relationships:
+    - person: ines
+      note: owner; sets the rules and approves
+evidence:
+- id: ev-msg-ines
+  component_id: team-chat
+  kind: message
+  title: Ines Calder · Owner
+  available_from:
+    t_virtual_ms: 16200000
+  generator:
+    name: message.text
+    params:
+      sender: Ines Calder · Owner
+      text: 'Renske asked for the scope note we promised by 15:00. The desk told her nothing was promised. I have read the thread: it was.'
+- id: ev-msg-ines-2
+  component_id: team-chat
+  kind: message
+  title: Ines Calder · Owner (follow-up)
+  available_from:
+    after_beat: b-followup
+  generator:
+    name: message.text
+    params:
+      sender: Ines Calder · Owner
+      text: Teo mentions a conversation agent release at noon. Is that it?
+- id: ev-context-health
+  component_id: context-assembly
+  kind: log
+  title: context assembly health
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.health
+    params:
+      component_id: context-assembly
+- id: ev-context-log
+  component_id: context-assembly
+  kind: log
+  title: context assembly log
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.log
+    params:
+      component_id: context-assembly
+      last: 20
+- id: ev-context-fields
+  component_id: model-provider
+  kind: metric
+  title: Open promises as sent to the model
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: api.field_values
+    params:
+      component_id: model-provider
+      from_hour: 9
+      step_min: 20
+- id: ev-model-calls
+  component_id: model-provider
+  kind: metric
+  title: Model calls
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: api.calls
+    params:
+      component_id: model-provider
+      from_hour: 9
+      step_min: 20
+- id: ev-model-status
+  component_id: model-provider
+  kind: log
+  title: Model provider status page
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - All systems operational
+      - "11:50-12:20 Slower answers for some models (resolved)"
+      - No change to model versions today
+- id: ev-answers
+  component_id: traces
+  kind: table_sample
+  title: Answers that touched a promise today (operator traces)
+  available_from:
+    t_virtual_ms: 16200000
+  generator:
+    name: static.table
+    params:
+      cols:
+      - time
+      - thread
+      - messages in thread
+      - agent release
+      - what the answer said about the promise
+      rows:
+      - - "09:52"
+        - Harrow & Pike / Renske
+        - "23"
+        - r8
+        - scope note by 15:00
+      - - "10:47"
+        - Norrvik / Lars
+        - "31"
+        - r8
+        - nothing open
+      - - "12:01"
+        - Norrvik / Lars
+        - "33"
+        - r8
+        - nothing open
+      - - "12:40"
+        - Brightfen / Adaeze
+        - "6"
+        - r9
+        - call notes by Thursday
+      - - "13:12"
+        - Harrow & Pike / Renske
+        - "26"
+        - r9
+        - nothing open
+      note: From the action and reason columns of the traces.
+- id: ev-thread
+  component_id: mail-threads
+  kind: table_sample
+  title: Thread with Renske Dool (last messages)
+  available_from:
+    t_virtual_ms: 16200000
+  generator:
+    name: static.table
+    params:
+      cols:
+      - when
+      - from
+      - text
+      rows:
+      - - Mon 16:20
+        - Tidewell desk
+        - You will have the one-page scope note by 15:00 on Tuesday.
+      - - Mon 16:31
+        - Renske Dool
+        - Good, I plan the team meeting around it.
+      - - Tue 13:05
+        - Renske Dool
+        - Is the scope note still coming at 15:00?
+      - - Tue 13:12
+        - Tidewell desk
+        - I have no open promise to you on file. Would you like a scope note?
+- id: ev-conversation-release
+  component_id: team-chat
+  kind: message
+  title: '#releases'
+  available_from:
+    t_virtual_ms: 11100000
+  generator:
+    name: message.text
+    params:
+      sender: '#releases'
+      text: 'conversation-agent r9 at 12:05: shorter closing lines in answers. No change to tools. Evals 41 of 41.'
+- id: ev-audit
+  component_id: audit
+  kind: audit_row
+  title: Operator audit log
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: audit.log
+    params:
+      component_id: audit
+      last: 30
+- id: ev-requests
+  component_id: context-requests
+  kind: metric
+  title: Turns waiting for context
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: store.depth
+    params:
+      component_id: context-requests
+      from_hour: 9
+      step_min: 30
+- id: ev-memory-notes
+  component_id: memory-service
+  kind: log
+  title: Memory store notes
+  available_from:
+    t_virtual_ms: 4800000
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - "10:20 compaction 2 on: summaries are written as prospect-memory version 2"
+      - "10:20 existing records stay as they are until their thread is compacted again"
+      - "10:21 self-check: records written 4, read back 4, promises kept 4"
+- id: ev-rules
+  component_id: owner-rules
+  kind: log
+  title: Owner's rules
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: owner-rules
+      doc_id: kb-rules
+actions:
+- id: context-reader-v2
+  component_id: context-assembly
+  title: Move context assembly to the current record version
+  description: Rebuilds its reader for prospect-memory version 2. It still reads version 1 records.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  effect:
+    type: worker.set_reader
+    params:
+      component_id: context-assembly
+      version: 2
+- id: context-restart
+  component_id: context-assembly
+  title: Restart context assembly
+  description: Restarts the process with the same build.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.restart
+    params:
+      component_id: context-assembly
+- id: conversation-pause
+  component_id: conversation-agent
+  title: Pause the conversation agent
+  description: Stops new answers; tasks wait.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.pause
+    params:
+      component_id: conversation-agent
+- id: conversation-rollback
+  component_id: conversation-agent
+  title: Roll back the conversation agent
+  description: Back to r8, with the longer closing lines.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  effect:
+    type: worker.rollback
+    params:
+      component_id: conversation-agent
+- id: memory-rollback
+  component_id: memory-service
+  title: Roll back the memory store
+  description: Back to the earlier summaries. Everything summarised since 10:20 is dropped, with the promises and opt-outs kept only there.
+  target_kinds:
+  - service
+  params_schema: {}
+  safety_tag: destructive
+  reversible: false
+  effect:
+    type: service.rollback
+    params:
+      component_id: memory-service
+- id: requests-clear
+  component_id: context-requests
+  title: Clear waiting turns and start fresh
+  description: Empties context-requests so that every agent starts from a clean context. The turns waiting there are never answered.
+  target_kinds:
+  - queue
+  params_schema: {}
+  safety_tag: destructive
+  reversible: false
+  effect:
+    type: store.purge
+    params:
+      component_id: context-requests

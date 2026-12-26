@@ -1,0 +1,14 @@
+{
+ "from": "https://github.com/NETSADOM/verified-delivery-harness/blob/main/",
+ "copied": "2026-12-25",
+ "sha256": {
+  "evidence/scores.md": "2abc2c6abf2394f14e07fd465ff2ead9c11d4a26271394d1b7a2def2f600c248",
+  "CLAIMS.md": "5c505c3f45090e16afc3b89b09f764527e46abec8ddebcc0c6f2a2def57709d5",
+  "tests/generic-e2e.mjs": "beb6baf5fc120bdb557d3c85d0b6fd1bf76712e35672167589454e511f9c0e78",
+  "products/larkspur-pantry-9ec91e16/CHECKS.md": "770b03bf2449a7fc03ee651714330e3811e506582af68e9b85dba1d7957bb3c2",
+  "products/larkspur-pantry-9ec91e16/mold-1.1.0.json": "a25bdc173ba56b0e3ed904331c006cf6c94b349d34c50eaedeb2a009d418a77a",
+  "RELEASES.md": "e9734564bb0c739d725bd90bdb9d639f2f63640501bf68a4659787540050c155",
+  "README.md": "26e3c8876f1a14bedd0d8c26b421e6d1f815c2e0d1e5a445ff911903f1594039",
+  "RESULTS.md": "a9f215fd5fc608f5b43ae3058a48515554e3364dd6547d1de26be113cbfba858"
+ }
+}
