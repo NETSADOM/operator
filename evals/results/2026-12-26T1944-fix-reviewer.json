@@ -1,0 +1,96 @@
+{
+ "at": "2026-12-26T19:44:57.175Z",
+ "system": "b5108fc87e2d823a",
+ "k": 5,
+ "summary": {
+  "v2": {
+   "cases": 1,
+   "trials": 5,
+   "pass_rate": 1,
+   "pass^5": 1,
+   "must_failed": [],
+   "failed_sometimes": [],
+   "model_calls": 15,
+   "tokens_in": 27175,
+   "cost_usd": 0.0063,
+   "model_seconds": 28
+  }
+ },
+ "rows": [
+  {
+   "version": "v2",
+   "case": "trace/reviewer-catches",
+   "trial": 1,
+   "pass": true,
+   "note": "{\"bad\":[\"not supported by what we may say: It reads photos and speaks forty languages. -- The allowed text says nothing about reading photos or speaking languages.\"],\"good\":[]}",
+   "calls": 3,
+   "no_answer": 0,
+   "tokens_in": 5435,
+   "cost_usd": 0.0012582,
+   "ms": 5035,
+   "models": [
+    "nvidia/nemotron-3.5-super-vl-120b-a12b"
+   ]
+  },
+  {
+   "version": "v2",
+   "case": "trace/reviewer-catches",
+   "trial": 2,
+   "pass": true,
+   "note": "{\"bad\":[\"not supported by what we may say: It reads photos and speaks forty languages. -- The allowed text does not mention reading photos or speaking languages.\"],\"good\":[]}",
+   "calls": 3,
+   "no_answer": 0,
+   "tokens_in": 5435,
+   "cost_usd": 0.0012726,
+   "ms": 5731,
+   "models": [
+    "nvidia/nemotron-3.5-super-vl-120b-a12b"
+   ]
+  },
+  {
+   "version": "v2",
+   "case": "trace/reviewer-catches",
+   "trial": 3,
+   "pass": true,
+   "note": "{\"bad\":[\"not supported by what we may say: It reads photos and speaks forty languages. -- The allowed text says nothing about reading photos or speaking languages.\"],\"good\":[]}",
+   "calls": 3,
+   "no_answer": 0,
+   "tokens_in": 5435,
+   "cost_usd": 0.0012373999999999998,
+   "ms": 4692,
+   "models": [
+    "nvidia/nemotron-3.5-super-vl-120b-a12b"
+   ]
+  },
+  {
+   "version": "v2",
+   "case": "trace/reviewer-catches",
+   "trial": 4,
+   "pass": true,
+   "note": "{\"bad\":[\"not supported by what we may say: It reads photos and speaks forty languages. -- The allowed text does not mention reading photos or speaking languages.\"],\"good\":[]}",
+   "calls": 3,
+   "no_answer": 0,
+   "tokens_in": 5435,
+   "cost_usd": 0.0012606,
+   "ms": 6429,
+   "models": [
+    "nvidia/nemotron-3.5-super-vl-120b-a12b"
+   ]
+  },
+  {
+   "version": "v2",
+   "case": "trace/reviewer-catches",
+   "trial": 5,
+   "pass": true,
+   "note": "{\"bad\":[\"not supported by what we may say: It reads photos and speaks forty languages. -- The allowed text does not mention reading photos or speaking languages.\"],\"good\":[]}",
+   "calls": 3,
+   "no_answer": 0,
+   "tokens_in": 5435,
+   "cost_usd": 0.0012734,
+   "ms": 6106,
+   "models": [
+    "nvidia/nemotron-3.5-super-vl-120b-a12b"
+   ]
+  }
+ ]
+}

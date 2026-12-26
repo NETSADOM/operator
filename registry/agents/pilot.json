@@ -7,7 +7,7 @@
     "Tools: submit_order {request_text}; status_mail {text}. Use exactly one."
   ],
   "tools": { "submit_order": "approve", "status_mail": "act" },
-  "context": [{ "source": "task", "budget": 400, "form": "the wanted work, or the new status" }, { "source": "product", "budget": 900 }, { "source": "prospect_card", "budget": 300 }, { "source": "person_memory", "budget": 400 }, { "source": "open_promises", "budget": 200 }, { "source": "still_unknown", "budget": 150 }, { "source": "owner_rulings", "budget": 300 }],
+  "context_limit": 2600, "context": [{ "source": "task", "budget": 400, "form": "the wanted work, or the new status" }, { "source": "product", "budget": 900 }, { "source": "prospect_card", "budget": 300 }, { "source": "person_memory", "budget": 400 }, { "source": "open_promises", "budget": 200 }, { "source": "still_unknown", "budget": 150 }, { "source": "owner_rulings", "budget": 300 }],
   "keep_out": ["the sales thread", "other prospects", "discount rules"],
   "memory": { "read": ["prospect", "work"], "write": ["work"] }, "triggers": ["pilot.wanted", "order.status"], "evals": ["pilot"],
   "lineage": [{ "version": 1, "at": "2026-12-23", "by": "owner", "why": "Kept apart from the conversation: it may touch the delivery channel and never sees the haggling." }, { "version": 2, "at": "2026-12-25", "by": "owner", "why": "It sees what is still unknown, and the owner's later rulings." }]

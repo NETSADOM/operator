@@ -8,7 +8,7 @@
     "Tool: save_research {fit, product_id, need, signal, contact_id, why}. Use it exactly once."
   ],
   "tools": { "save_research": "act" },
-  "context": [{ "source": "products_fit", "budget": 700, "form": "fit signs only, no prices" }, { "source": "page", "budget": 700, "form": "the page as text" }],
+  "context_limit": 1800, "context": [{ "source": "products_fit", "budget": 700, "form": "fit signs only, no prices" }, { "source": "page", "budget": 700, "form": "the page as text" }],
   "keep_out": ["prices", "templates", "the pipeline", "other prospects"],
   "memory": { "read": [], "write": ["prospect"] }, "triggers": ["prospect.found"], "evals": ["research"],
   "lineage": [{ "version": 1, "at": "2026-12-23", "by": "owner", "why": "Sees no prices or goals, so a weak fit is not talked up." }]

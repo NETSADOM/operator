@@ -220,3 +220,9 @@ test("somebody who writes that they are busy still gets a short answer", async t
 
 test("a prospect that was contacted before one person's opt-out is contacted again for the world too when a colleague writes", async t => {
   const k = start(t, (l, u) => [msg(/from p1_dev/.test(u) ? "p1_dev" : "p1_cto")]); await k.mail("e1", "p1_dev", "What does it cost?", 1); assert.equal(k.w.stages.p1, "contacted"); await k.mail("e2", "p1_dev", "Please never contact me again.", 2); assert.equal(k.w.stages.p1, "opted_out"); await k.mail("e3", "p1_cto", "I would like to learn more.", 3); assert.equal(k.w.stages.p1, "contacted"); });
+
+test("the seller sees what holds now apart from the messages; over its limit no model is asked and a person takes over", async t => {
+  const k = start(t, () => [msg()]); await k.x.open(); await k.mail("e1", "p1_cto", "How does it work?"); const c = k.turns.find(q => q.agent === "market-seller").user;
+  assert.ok(c.indexOf("# What holds now") >= 0 && c.indexOf("# What holds now") < c.indexOf("Products and prices in force now")); assert.ok(c.indexOf("# Record of what was said") < c.indexOf("Messages, oldest first"));
+  const n = k.turns.length; k.x.reg.agents["market-seller"].context_limit = 300; await k.mail("e2", "p1_cto", "And the price?", 2); assert.equal(k.turns.length, n); assert.ok(k.w.did("crm_upsert_lead").some(x => x.stage === "handed_to_owner"));
+});

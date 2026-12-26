@@ -14,6 +14,7 @@
     "no_discount": "I can't offer a discount on this.",
     "ask_owner": "That is Ines's decision, so I am asking her and will come back to you with her answer.",
     "opted_out": "Understood. You will not hear from us again, and nobody else at your company will either.",
+    "holding": "I have passed your message to Ines, and you will hear back.",
     "booked": "That time is booked for your call with Ines.",
     "time_taken": "The time you picked is no longer free, so it is not booked.",
     "order_asked": "Thank you. I have asked Ines to approve the order. Nothing is ordered before she has.",

@@ -342,6 +342,7 @@ export class Desk {
     if (spent >= agent.model.usd_per_day) { this.s.trace(now, "budget", { agent: agent.id, spent }, agent.id, p?.id); return null; }
     const ctx = buildContext(this, { agent, event: ev, prospect: p, person, now });
     const named = t => t.replaceAll("Ines", this.reg.owner.name.split(" ")[0]); ctx.system = named(ctx.system); ctx.user = named(ctx.user);
+    if (ctx.over) { this.s.trace(now, "context_over_limit", { event: ev.id, total: ctx.total, limit: ctx.limit, sections: ctx.sections }, agent.id, p?.id); return { over: `its context is ${ctx.total} tokens and the limit is ${ctx.limit}`, actions: [] }; } // nothing is left out silently: no model is asked
     const r = await this.llm({ route: agent.model.route, system: ctx.system, user: ctx.user + named(feedback), max_tokens: agent.model.max_tokens, agent: agent.id, event: ev, wrote });
     for (const f of r.failed ?? []) this.s.run("INSERT INTO ledger(at,agent,prospect,model,tokens_in,tokens_out,cost_usd,ms,outcome) VALUES(?,?,?,?,?,?,?,?,?)", now, agent.id, p?.id ?? "", f.model, f.tokens_in ?? 0, f.tokens_out ?? 0, f.cost_usd ?? 0, f.ms ?? 0, f.why);
     if (r.parsed) this.s.run("INSERT INTO ledger(at,agent,prospect,model,tokens_in,tokens_out,cost_usd,ms,outcome) VALUES(?,?,?,?,?,?,?,?,'ok')", now, agent.id, p?.id ?? "", r.model ?? "", r.tokens_in ?? 0, r.tokens_out ?? 0, r.cost_usd ?? 0, r.ms ?? 0);
@@ -354,15 +355,17 @@ export class Desk {
     let out = prior ? JSON.parse(prior.output) : null;
     if (!out) {
       if (agent.context.some(c => c.source === "slots")) { await this.holdSlots(p, now); }
-      let feedback = "", problems = [];
+      let feedback = "", problems = [], wanted = [];
       for (let turn = 1; turn <= agent.model.max_turns; turn++) {
         if (this.killed()) return "later";
         const got = await this.ask(agent, ev, { p, person, now, feedback, turn }); if (!got) return "later";
+        if (got.over) { problems = [got.over]; break; }
         const actions = (Array.isArray(got.actions) ? got.actions : got.tool ? [got] : []).filter(a => a && typeof a === "object").map(a => a.tool ? a : agent.id === "conversation" && a.text ? { tool: "reply", ...a } : a).filter(a => a.tool).map( // a text without a tool name is a reply
           ({ tool, ...args }) => ({ tool, args: args.args && typeof args.args === "object" ? args.args : args }));
         for (const o of actions) { const x = o.args; for (const k of ["text", "hook", "why", "question", "request_text"]) if (x[k] !== undefined && typeof x[k] !== "string") x[k] = ""; for (const k of ["slots", "given", "after", "unasked", "withdrawn"]) delete x[k]; /* only code fills these in */ for (const k of ["remember", "promises", "kept"]) if (x[k] !== undefined) x[k] = (Array.isArray(x[k]) ? x[k] : x[k] ? [x[k]] : []).filter(v => v && (typeof v !== "object" || Object.keys(v).length)); if (Array.isArray(x.promises) && x.promises.length) x.promises = x.promises.filter(q => !/\bapprov/i.test(q?.what ?? "")); /* they are told by the order's own message */ if (typeof x.text === "string" && p) x.text = slotify(x.text, { product: this.offer(p), owner: this.reg.owner }); }
         if (agent.id === "lead" && this.s.get("SELECT 1 x FROM actions WHERE agent='lead' AND tool='tell_owner' AND at>?", now - 7 * DAY)) actions.splice(0, actions.length, ...actions.filter(a => a.tool !== "tell_owner")); // the owner has read it this week; the morning report has the numbers
         if (agent.id === "research" && actions.length > 1 && actions.every(a => a.tool === "save_research")) actions.splice(0, actions.length, actions.find(a => a.args.fit === "yes") ?? actions.find(a => a.args.fit === "unsure") ?? actions[0]); // one verdict per product was given; the best one counts
+        wanted = actions.map(a => a.tool);
         problems = this.check(agent, ev, actions, { p, person, now, last: turn === agent.model.max_turns });
         const texts = problems.length ? [] : actions.filter(a => ["reply", "status_mail", ...(this.flags.reviews_everything ? ["send_template"] : [])].includes(a.tool));
         for (const a of texts) {
@@ -375,6 +378,7 @@ export class Desk {
         feedback = `\n\n## your last answer was not accepted\n${JSON.stringify(got).slice(0, 1500)}\nWhat is wrong:\n${problems.map(x => `- ${x}`).join("\n")}\nAnswer again with the whole JSON object, corrected.`;
       }
       if (!out) out = { reason: "no acceptable answer after all turns", actions: p ? [{ tool: "hand_to_owner", args: { why: `The ${agent.id} agent could not write something the rules allow: ${problems.slice(0, 2).join("; ").slice(0, 300)}` }, forced: true }] : [] };
+      if (p && person && ev.type === "mail.received" && agent.id === "conversation" && this.flags.tell_when_stuck && out.actions[0]?.forced && this.reg.owner.lines.holding && !wanted.some(t => ["opt_out", "forget"].includes(t))) out.actions.push({ tool: "reply", args: { intent: "other", text: "{{line:holding}}" } }); // they wrote to us: they hear that it is with the owner
       if (p && out.actions[0]?.forced && this.s.get("SELECT count(*) n FROM actions WHERE prospect=? AND tool='hand_to_owner' AND json_extract(args,'$.why') LIKE 'The % agent could not%'", p.id).n >= 2) { out.actions = []; out.reason += "; the owner has been asked twice already, so it waits in the list"; this.move(this.s.prospect(p.id), "needs_owner", "the desk could not write to them", now); }
       this.s.run("INSERT OR REPLACE INTO steps(key,agent,event_id,prospect,at,state,output) VALUES(?,?,?,?,?,'planned',?)", key, agent.id, ev.id, p?.id ?? "", now, JSON.stringify(out)); // the checkpoint: a restart uses this answer and does not ask again
       this.crash("after_plan");
@@ -488,8 +492,10 @@ export class Desk {
     const e = { id: `${ev.id}/review`, type: "draft.ready", body: { what: "a draft is ready to be read", draft: rn, words: this.s.all("SELECT text FROM messages WHERE prospect=? AND dir='in' ORDER BY at", p.id).map(m => m.text).concat(this.flags.reviews_everything ? [p.data.page && `Their page: ${p.data.page}`, `People there: ${p.data.people.map(x => `${x.name}, ${x.role}`).join("; ")}`].filter(Boolean) : []).join("\n---\n") || p.data.page || "none",
       allowed: `The writer is an AI assistant of ${this.reg.owner.name}, ${this.reg.owner.business}. The writer can offer and book calls with Ines at times from the owner's calendar (free now, checked by code: ${(this.slotsFor(p) ?? []).map(s => s.label).join("; ") || "none"}), tells the client when an order is approved, accepted or delivered, pass questions to Ines, and order a pilot after that approval.\n${product}\n${tpl ? `The owner approved this template; its own sentences are allowed, only the hook in it is new: ${render(tpl.text, { product: this.offer(p), owner: this.reg.owner, vars: { first_name: "", company: p.company, hook: "", subject: "" } }).text}\n` : ""}${this.flags.owner_word_versioned && SOURCES.owner_rulings.get({ d: this }) ? `Later rulings of the owner, which the draft must not break: ${SOURCES.owner_rulings.get({ d: this })}\n` : ""}Event: ${ev.body.task ?? ev.type}\nAlso done in this same turn, so the draft may say it: ${also.map(o => o.tool === "book_call" ? `the call is booked for ${(p.data.offered ?? []).find(s => s.id === o.args.slot_id)?.label}` : o.tool === "contact_colleague" ? this.asksForAddress(o, p) ? `Ines is asked whether ${o.args.name} may be written to` : `${o.args.name} is written to` : o.tool === "ask_owner" ? "Ines is asked" : o.tool === "propose_pilot" ? "the pilot order goes to Ines for approval" : o.tool).join("; ") || "nothing"}\nOur last message to them: ${this.s.get("SELECT text FROM messages WHERE prospect=? AND person=? AND dir='out' ORDER BY at DESC, rowid DESC", p.id, person?.id ?? "")?.text ?? "none"}\nPromises list: ${promised.join("; ") || "none"}` } };
     const wrote = this.s.get("SELECT model FROM ledger WHERE prospect=? AND outcome='ok' AND agent IN ('outreach','conversation','pilot') ORDER BY id DESC", p.id)?.model; // another family reads it than the one that wrote it
-    const v = await this.ask(agent, e, { p, person, now, wrote }); if (!v) return "later";
-    const act = v.actions?.[0] ?? v, listed = Array.isArray(act.unsupported) ? act.unsupported : act.unsupported ? [act.unsupported] : null;
+    const verdict = v => { const act = v.actions?.[0] ?? v, listed = Array.isArray(act.unsupported) ? act.unsupported : act.unsupported ? [act.unsupported] : null; return { act, listed, clear: act.ok === true || act.ok === false || !!listed }; };
+    let v = await this.ask(agent, e, { p, person, now, wrote }); if (!v) return "later";
+    if (!verdict(v).clear && !v.over && this.flags.reviews_everything) { v = await this.ask(agent, e, { p, person, now, wrote, turn: 2, feedback: "\n\n## your last answer held no verdict\nAnswer with the whole JSON object and the verdict tool: ok true or false, and the unsupported sentences." }); if (!v) return "later"; }
+    const { act, listed } = verdict(v);
     if (act.ok === true || (act.ok !== false && listed?.length === 0)) return [];
     if (!listed?.length) return act.ok === false ? ["not supported by what we may say: the reviewer refused the message without naming a sentence"] : "later"; // no verdict is not a yes
     const list = listed.filter(x => !(this.flags.reviews_everything && /\?["'”]?\s*$/.test(String(x).split(" -- ")[0]))); // a question states nothing

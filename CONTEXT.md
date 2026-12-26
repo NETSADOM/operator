@@ -120,3 +120,7 @@ Per source, in tokens estimated as characters / 4 (this is also how the budgets 
 <!-- /measured -->
 
 Sources marked as never shortened (rules, product, promises, the reviewer's allowed text and draft) can exceed their budget; the table shows where they did.
+
+## Current values and the record
+
+Since 26 December every context has three parts ([src/context.mjs](src/context.mjs), `PARTS`): what holds now, the record of what was said and shown, and what the agent works on. The model is told that the first part wins. Each agent record has a `context_limit` for the whole context; `GIVE_WAY` names what is shortened and in which order. Rules, product, open promises and rulings are never shortened: if they do not fit, no model is asked and the owner gets the case. The sizes measured above are from before this change.

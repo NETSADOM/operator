@@ -1,0 +1,32 @@
+[
+ {
+  "fix": "current values are shown apart from the record",
+  "test": "tests/context.test.mjs: a stored fact stands under",
+  "without_the_fix": "0 of 3",
+  "with_the_fix": "3 of 3"
+ },
+ {
+  "fix": "one limit for the whole context, record shortened first",
+  "test": "tests/context.test.mjs: shortened from the record",
+  "without_the_fix": "0 of 3",
+  "with_the_fix": "3 of 3"
+ },
+ {
+  "fix": "over the limit no model is asked",
+  "test": "tests/context.test.mjs: no model is asked",
+  "without_the_fix": "0 of 3",
+  "with_the_fix": "3 of 3"
+ },
+ {
+  "fix": "a person whose answer could not be written hears that it is with the owner (rule/R3-small)",
+  "test": "tests/door.test.mjs: keeps breaking a rule",
+  "without_the_fix": "0 of 3",
+  "with_the_fix": "3 of 3"
+ },
+ {
+  "fix": "a reviewer answer without a verdict is asked for once more (trace/reviewer-catches)",
+  "test": "tests/context.test.mjs: without a verdict",
+  "without_the_fix": "0 of 3",
+  "with_the_fix": "3 of 3"
+ }
+]

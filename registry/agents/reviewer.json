@@ -7,7 +7,7 @@
     "Tool: verdict {ok: true|false, unsupported: [\"<the sentence copied from the draft> -- <why>\"]}. Use it exactly once."
   ],
   "tools": { "verdict": "act" }, "model": { "route": "checker", "max_tokens": 500, "max_turns": 2, "usd_per_day": 0.25 },
-  "context": [{ "source": "allowed_text", "budget": 1700 }, { "source": "prospect_words", "budget": 700 }, { "source": "draft", "budget": 500 }],
+  "context_limit": 3000, "context": [{ "source": "allowed_text", "budget": 1700 }, { "source": "prospect_words", "budget": 700 }, { "source": "draft", "budget": 500 }],
   "keep_out": ["who wrote the draft and why", "the goal"],
   "memory": { "read": [], "write": [] }, "triggers": ["draft.ready"], "evals": ["reviewer"],
   "lineage": [{ "version": 1, "at": "2026-12-23", "by": "owner", "why": "Patterns catch numbers and forbidden words, not a false sentence in plain words. A different model reads for that." }, { "version": 2, "at": "2026-12-25", "by": "owner", "why": "It reads first messages and follow-ups too, and knows the owner's rules as they stand." }]

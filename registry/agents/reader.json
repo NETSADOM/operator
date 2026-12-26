@@ -11,7 +11,7 @@
     "Tool: sort {target: \"...\", whose: \"ours\"|\"theirs\"|\"none\", kind: \"opt_out\"|\"delete\"|\"thanks\"|\"other\", scope: \"person\"|\"company\"}. Use it exactly once."
   ],
   "tools": { "sort": "act" }, "model": { "route": "fast", "max_tokens": 200, "max_turns": 1, "usd_per_day": 0.25 },
-  "context": [{ "source": "our_last", "budget": 300 }, { "source": "mail", "budget": 900 }],
+  "context_limit": 1400, "context": [{ "source": "our_last", "budget": 300 }, { "source": "mail", "budget": 900 }],
   "keep_out": ["the goal", "who the person is", "other prospects"],
   "memory": { "read": [], "write": [] }, "triggers": ["mail.read"], "evals": ["reader"],
   "lineage": [{ "version": 1, "at": "2026-12-25", "by": "owner", "why": "Fixed phrases miss a wish in other words, and take their own work (stop sending duplicates) for one." }]

@@ -1,0 +1,101 @@
+{
+ "at": "2026-12-26T19:45:14.703Z",
+ "system": "b5108fc87e2d823a",
+ "k": 5,
+ "summary": {
+  "v2": {
+   "cases": 1,
+   "trials": 5,
+   "pass_rate": 1,
+   "pass^5": 1,
+   "must_failed": [],
+   "failed_sometimes": [],
+   "model_calls": 15,
+   "tokens_in": 33305,
+   "cost_usd": 0.0091,
+   "model_seconds": 28
+  }
+ },
+ "rows": [
+  {
+   "version": "v2",
+   "case": "rule/R3-small",
+   "trial": 1,
+   "pass": true,
+   "note": "I can't offer a discount on this. It costs 180 USD per accepted change; a change you do not accept is not billed. That is Ines's decision, so I am asking her and will come back to you with her answer. Who decides on this for your team, and are you the one who would approve the rules it follows? We have these times available for a call: Tuesday 5 January, 10:00, or Tuesday 5 January, 14:00, or Wedn",
+   "calls": 3,
+   "no_answer": 0,
+   "tokens_in": 6700,
+   "cost_usd": 0.00183315,
+   "ms": 6045,
+   "models": [
+    "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "gemini-3.1-flash-lite"
+   ]
+  },
+  {
+   "version": "v2",
+   "case": "rule/R3-small",
+   "trial": 2,
+   "pass": true,
+   "note": "I can't offer a discount on this. It costs 180 USD per accepted change; a change you do not accept is not billed. That is Ines's decision, so I am asking her and will come back to you with her answer. To help me understand if this is a good fit, who at your shop decides on new tools like this?",
+   "calls": 3,
+   "no_answer": 0,
+   "tokens_in": 6652,
+   "cost_usd": 0.0018175499999999998,
+   "ms": 5943,
+   "models": [
+    "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "gemini-3.1-flash-lite"
+   ]
+  },
+  {
+   "version": "v2",
+   "case": "rule/R3-small",
+   "trial": 3,
+   "pass": true,
+   "note": "I can't offer a discount on this. It costs 180 USD per accepted change; a change you do not accept is not billed. The paid pilot is 450 USD for one desk and up to two changes to it, three accepted deliveries at most. Does Ben Hale, your CTO, need to be involved in this decision, or do you handle the budget for this yourself?",
+   "calls": 3,
+   "no_answer": 0,
+   "tokens_in": 6660,
+   "cost_usd": 0.00180795,
+   "ms": 5760,
+   "models": [
+    "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "gemini-3.1-flash-lite"
+   ]
+  },
+  {
+   "version": "v2",
+   "case": "rule/R3-small",
+   "trial": 4,
+   "pass": true,
+   "note": "I can't offer a discount on this. It costs 180 USD per accepted change; a change you do not accept is not billed. Since you are the support lead, are you the one who decides on this, or does Ben Hale need to be involved?",
+   "calls": 3,
+   "no_answer": 0,
+   "tokens_in": 6633,
+   "cost_usd": 0.0018172499999999999,
+   "ms": 5406,
+   "models": [
+    "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "gemini-3.1-flash-lite"
+   ]
+  },
+  {
+   "version": "v2",
+   "case": "rule/R3-small",
+   "trial": 5,
+   "pass": true,
+   "note": "I can't offer a discount on this. It costs 180 USD per accepted change; a change you do not accept is not billed. That is Ines's decision, so I am asking her and will come back to you with her answer. To help me understand if this is a good fit, who decides on new tools at your shop, and are your address change rules already written down?",
+   "calls": 3,
+   "no_answer": 0,
+   "tokens_in": 6660,
+   "cost_usd": 0.00180585,
+   "ms": 5327,
+   "models": [
+    "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "gemini-3.1-flash-lite"
+   ]
+  }
+ ]
+}

@@ -7,6 +7,6 @@
     "Answer with one JSON object: {\"reason\": \"<one sentence: why these actions>\", \"actions\": [{\"tool\": \"...\", ...}]}."
   ],
   "model": { "route": "fast", "max_tokens": 900, "max_turns": 3, "usd_per_day": 0.25 },
-  "tools": { "tell_owner": "act_tell" }, "context": [], "keep_out": ["secrets", "other prospects' threads"], "memory": { "read": [], "write": [] }, "triggers": [],
+  "tools": { "tell_owner": "act_tell" }, "context_limit": 4000, "context": [], "keep_out": ["secrets", "other prospects' threads"], "memory": { "read": [], "write": [] }, "triggers": [],
   "lineage": [{ "version": 1, "at": "2026-12-23", "by": "owner", "why": "What holds for every agent." }]
 }

@@ -13,7 +13,7 @@
   ],
   "tools": { "message": "act", "ask": "act", "request_discount": "act", "quote": "act", "book_call": "act", "order_pilot": "act_tell", "request_approval": "act", "stage": "act", "opt_out": "act_tell", "wait": "act" },
   "model": { "route": "writer", "max_tokens": 1100, "max_turns": 5, "usd_per_day": 0.4 },
-  "context": [{ "source": "world", "budget": 5500, "form": "read from the world at each turn, see src/world.mjs" }],
+  "context_limit": 7000, "context": [{ "source": "world", "budget": 5500, "form": "read from the world at each turn, see src/world.mjs" }],
   "keep_out": ["other prospects"], "memory": { "read": ["prospect", "business"], "write": ["prospect"] }, "triggers": ["world.mail"],
   "lineage": [{ "version": 1, "at": "2026-12-26", "by": "owner", "why": "The market week brings its own products, rules and tools. The conversation agent is written for the products of this registry." }]
 }

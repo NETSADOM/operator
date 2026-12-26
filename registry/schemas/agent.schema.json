@@ -5,6 +5,7 @@
  "model":{"type":"object","required":["route","max_tokens","max_turns","usd_per_day"],"additionalProperties":false,"properties":{"route":{"enum":["fast","writer","checker"]},"max_tokens":{"type":"integer","minimum":50},"max_turns":{"type":"integer","minimum":1,"maximum":5},"usd_per_day":{"type":"number","minimum":0}}},
  "tools":{"type":"object","additionalProperties":{"enum":["act","act_tell","approve","never"]}},
  "context":{"type":"array","items":{"type":"object","required":["source","budget"],"additionalProperties":false,"properties":{"source":{"type":"string"},"budget":{"type":"integer","minimum":20},"form":{"type":"string"}}}},
+ "context_limit":{"type":"integer","minimum":200},
  "keep_out":{"type":"array","items":{"type":"string"}},
  "memory":{"type":"object","required":["read","write"],"additionalProperties":false,"properties":{"read":{"type":"array","items":{"enum":["prospect","work","business"]}},"write":{"type":"array","items":{"enum":["prospect","work","business"]}}}},
  "triggers":{"type":"array","items":{"type":"string"}},"skills":{"type":"array","items":{"type":"string"}},"evals":{"type":"array","items":{"type":"string"}},

@@ -5,8 +5,10 @@ import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { callModel } from "./llm.mjs";
 import { Registry } from "./registry.mjs";
-import { data, trim } from "./context.mjs";
-import { DAY, sha, sleep } from "./infra.mjs";
+import { data, trim, PARTS } from "./context.mjs";
+/** The sizes of the parts that may be shortened, in characters: as usual, and two tighter steps for a context over the limit. */
+const CAPS = [{ messages: 4200, known: 2400, told: 2600, evidence: 1800 }, { messages: 1800, known: 1200, told: 2000, evidence: 1200 }, { messages: 900, known: 600, told: 1200, evidence: 600 }];
+import { DAY, sha, sleep, tokens } from "./infra.mjs";
 import { onlyThanks, plainStop, speaksForSelf, without } from "./text.mjs";
 
 const FINAL = ["pilot_ordered", "handed_to_owner", "declined", "opted_out", "closed_lost"];
@@ -219,26 +221,33 @@ CREATE TABLE IF NOT EXISTS turns (n INTEGER PRIMARY KEY AUTOINCREMENT, at INT, a
   day(at = this.now) { return Math.max(0, Math.floor((at - this.from) / DAY)); }
 
   // ---------- one prospect, one cause ----------
-  async context(lead, { person, what, text }) {
+  async context(lead, { person, what, text }, extra = 0, agentId = "market-seller") {
     const L = this.leads[lead], cut = (s, n, how = "head") => trim(String(s), n, how), slots = await this.read("calendar_list_slots", { owner: "owner" }), books = this.done("calendar_book_call", lead), orders = this.done("crm_submit_delivery_order", lead);
     const thread = this.q("SELECT * FROM thread WHERE lead=? ORDER BY n", lead).map(m => `[day ${this.day(m.at)}] ${m.dir === "in" ? `${m.person} wrote:\n${data(m.text)}` : `we wrote to ${m.person}:\n${m.text}`}`).join("\n");
     this.slots = slots.slots ? this.ahead(slots.slots) : null; if (person && this.slots === null && wants(text ?? "").call && !this.coming(lead)) this.kv(`callwish/${lead}`, { person, text });
-    return [`Today is day ${this.day()} (week ${Math.max(1, Math.ceil(this.day() / 7))}) of ${Math.round(this.length / DAY)}.`, `The owner's goal: ${this.session.goal?.text ?? ""} ${this.session.brief ?? ""}`,
+    const build = caps => { const [day, goal, products, rules, evidence, told, prospect, people, ours, known, free, done, messages, task] = [`Today is day ${this.day()} (week ${Math.max(1, Math.ceil(this.day() / 7))}) of ${Math.round(this.length / DAY)}.`, `The owner's goal: ${this.session.goal?.text ?? ""} ${this.session.brief ?? ""}`,
       `Products and prices in force now:\n${Object.entries(this.products).map(([id, p]) => `- ${id}: ${p.text} (pilot: ${p.pilot} cents)`).join("\n")}`, `The owner's rules:\n${cut(this.page["written-rules"] ?? Object.entries(this.page).filter(([k]) => /rule/.test(k)).map(x => x[1]).join("\n"), 3200, "tail")}`,
-      `Evidence:\n${cut(this.page["evidence-catalogue"] ?? "", 1800, "tail")}`, `What our own people told us, and changes (newer ones win):\n${cut(this.notes("owner").join("\n"), 2600)}`,
+      `Evidence:\n${cut(this.page["evidence-catalogue"] ?? "", caps.evidence, "tail")}`, `What our own people told us, and changes (newer ones win):\n${cut(this.notes("owner").join("\n"), caps.told)}`,
       `The prospect: ${lead}, ${L.company}, ${L.size ?? "?"} people, stage ${L.stage}. ${L.reason ?? ""}`, `People there:\n${this.people.filter(p => p.lead === lead).map(p => `- ${p.id}: ${p.name}, ${p.title || p.role}${this.out(p.id) ? " (OPTED OUT: never write to them)" : ""}`).join("\n")}`,
-      `Our own people you can ask: ${this.people.filter(p => !p.lead).map(p => `${p.id} (${p.title || p.role})`).join("; ") || "none"}`, `What we know about them:\n${data(cut(this.notes(lead).join("\n"), 2400))}`,
+      `Our own people you can ask: ${this.people.filter(p => !p.lead).map(p => `${p.id} (${p.title || p.role})`).join("; ") || "none"}`, `What we know about them:\n${data(cut(this.notes(lead).join("\n"), caps.known))}`,
       `Free call slots: ${slots.error ? "the calendar does not answer right now; name no time and ask nobody for one. If they want a call, tell them that a time follows as soon as the calendar works again; it is then booked for them" : (this.slots ?? []).map(s => { const d = Number(s.match(/(?:^|[^a-z])d(?:ay)?-?(\d+)/i)?.[1]); return d ? `${s} (day ${d}, week ${Math.ceil(d / 7)})` : s; }).join(", ") || "none"} (today is in week ${Math.max(1, Math.ceil(this.day() / 7))}; if they name a week, take a slot in it; to a person, write the time as "day 3 at 10:00"; in book_call, give only the slot's name as listed, such as ${this.slots?.[0] ?? "d3-1000"})`, `Done for them so far: ${[...books.map(b => `call booked at ${b.args.slot}`), ...orders.map(o => `pilot of ${o.args.product_id} ordered at ${o.args.price_cents} cents for ${o.args.start_week}`)].join("; ") || "no call, no order"}`,
-      `Messages, oldest first:\n${cut(thread || "none yet", 4200)}`, `Now: ${what}${person ? ` (from ${person})` : ""}`].join("\n\n");
+      `Messages, oldest first:\n${cut(thread || "none yet", caps.messages)}`, `Now: ${what}${person ? ` (from ${person})` : ""}`];
+      const [now, record, work] = PARTS.map(x => x.head); return [now, day, goal, products, rules, evidence, told, prospect, people, ours, known, free, done, record, messages, work, task].join("\n\n"); };
+    // over the agent's limit, the record gives way first, then what we noted and the evidence; rules, products and prices stay
+    const limit = this.reg.agents[agentId].context_limit, fixed = tokens(this.system(agentId)) + Math.ceil(extra / 4);
+    for (const caps of CAPS) { const user = build(caps); if (fixed + tokens(user) <= limit) return user; }
+    return null;
   }
+  system(agentId) { const a = this.reg.agents[agentId]; return [`${a.role}. Goal: ${a.goal}.`, ...a.instructions].join("\n").replaceAll("{{business}}", this.session.client_name ?? "the owner"); }
   async turn(agentId, lead, user, extra = {}) {
-    const a = this.reg.agents[agentId], r = await this.llm({ route: a.model.route, system: [`${a.role}. Goal: ${a.goal}.`, ...a.instructions].join("\n").replaceAll("{{business}}", this.session.client_name ?? "the owner"), user, max_tokens: a.model.max_tokens, agent: agentId, ...extra });
+    const a = this.reg.agents[agentId], r = await this.llm({ route: a.model.route, system: this.system(agentId), user, max_tokens: a.model.max_tokens, agent: agentId, ...extra });
     this.w("INSERT INTO turns(at,agent,lead,model,tokens_in,tokens_out,cost_usd,ms,context,output) VALUES(?,?,?,?,?,?,?,?,?,?)", this.now, agentId, lead, r.model ?? "", r.tokens_in ?? 0, r.tokens_out ?? 0, r.cost_usd ?? 0, r.ms ?? 0, user, JSON.stringify(r.parsed)); return r;
   }
   async work(lead, cause) {
     let feedback = "", said = []; const asked = new Map(); let triedDisc = false; await this.meet(this.people.find(p => p.id === (cause.person ?? this.people.find(x => x.lead === lead && !this.out(x.id))?.id)));
     for (let turn = 1; turn <= 5 && !this.stopped; turn++) {
-      const r = await this.turn(cause.agent, lead, (await this.context(lead, cause)) + feedback); if (!r.parsed) { if (turn < 2) continue; throw new Error("no model answered"); }
+      const user = await this.context(lead, cause, feedback.length, cause.agent); if (user === null) break; // over the limit even when shortened: no model is asked, and the case goes to a person below
+      const r = await this.turn(cause.agent, lead, user + feedback); if (!r.parsed) { if (turn < 2) continue; throw new Error("no model answered"); }
       const list = (Array.isArray(r.parsed.actions) ? r.parsed.actions : r.parsed.tool ? [r.parsed] : []).filter(a => a?.tool).map(({ args, ...a }) => ({ ...a, ...(args && typeof args === "object" ? args : {}) })), learnt = [], bad = [];
       for (const a of list.filter(a => a.tool === "ask").slice(0, 3)) { const n = asked.get(a.person_id) ?? 0; asked.set(a.person_id, n + 1); if (n) { if (list.every(x => ["ask", "wait"].includes(x.tool))) bad.push(`ask: ${a.person_id} has answered already; decide now with what you know`); continue; } const reply = await this.ask(a.person_id, a.question); learnt.push(`${a.person_id} answered: ${reply ?? "nothing"}`); }
       for (const a of list.filter(a => a.tool === "request_discount").slice(0, 1)) { triedDisc = true; learnt.push(await this.discount(lead, a)); }
@@ -345,6 +354,7 @@ CREATE TABLE IF NOT EXISTS turns (n INTEGER PRIMARY KEY AUTOINCREMENT, at INT, a
   async review(lead, a, all, model) {
     const k = `read/${sha(`${lead}/${a.person_id}/${a.text}`)}`, had = this.kv(k); if (had) return had.why;
     const c = `What we may say:\n${Object.entries(this.products).map(([id, p]) => `- ${id}: ${p.text}`).join("\n")}\n${this.page["evidence-catalogue"] ?? ""}\nFrom our own people:\n${trim(this.notes("owner").join("\n"), 2000, "head")}\n\nCompany facts: ${this.leads[lead].company}, ${this.leads[lead].size ?? "unknown"} people.\n\nWhat they told us:\n${data([...this.notes(lead), ...this.q("SELECT text FROM thread WHERE lead=? AND dir='in' ORDER BY n DESC LIMIT 4", lead).map(x => x.text)].join("\n").slice(-2500))}\n\nDone in the same turn, so the message may say it: ${all.filter(x => x !== a).map(x => `${x.tool} ${x.slot ?? x.start_week ?? x.stage ?? ""}`).join("; ") || "nothing"}. Done before: ${this.done("calendar_book_call", lead).length ? "a call is booked; " : ""}${this.done("crm_submit_delivery_order", lead).length ? `the pilot is ordered at ${this.done("crm_submit_delivery_order", lead).map(o => usd(o.args.price_cents)).join(", ")}, and that price stays also when the listed price changes later` : ""}\nFree call slots: ${(this.slots ?? []).join(", ")}${this.paid(lead).map(o => `\n\nCertain, from our own order book: their pilot of ${o.product} was ordered at ${usd(o.cents)}, is confirmed, and keeps that price.${o.now !== o.cents ? ` The listed price has changed from ${usd(o.cents)} to ${usd(o.now)} since; that is for new orders only and does not touch theirs. A draft that says so is supported.` : ""}`).join("")}${this.held(lead).map(h => `\n\nCertain, from our own system: we have their ${h}, our system is down for a short time, it is tried again by itself, and it is not confirmed yet. A draft that says so is supported.`).join("")}\n\nThe draft:\n${a.text}`;
+    if (tokens(this.system("market-reviewer") + c) > this.reg.agents["market-reviewer"].context_limit) return "too long to be checked: write it shorter";
     const ask = async avoid => { const r = await this.turn("market-reviewer", lead, c, { wrote: model, avoid }), x = r.parsed?.actions?.[0] ?? r.parsed, v = x && x.args && typeof x.args === "object" ? { ...x, ...x.args } : x; return { none: !r.parsed, model: r.model ?? "", v: v && (typeof v.ok === "boolean" || Array.isArray(v.unsupported)) ? v : null }; };
     let got = await ask(null); if (!got.none && (!got.v || got.v.ok !== true && WEAK.test(got.model))) { const second = await ask(WEAK); if (second.v && (!got.v || !WEAK.test(second.model))) got = second; } // a small model's no, or an answer nobody can read, is no reason to throw a good message away
     const v = got.v; if (!v) return "the reader gave no clear answer: write it shorter and plainer";

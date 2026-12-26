@@ -8,7 +8,7 @@
     "Tools: contact {prospect_id, advice, p_reply, p_call}; tell_owner {subject, text}. Whenever researched teams are waiting, use contact at least once."
   ],
   "tools": { "contact": "act", "tell_owner": "act_tell" },
-  "context": [{ "source": "goal", "budget": 150 }, { "source": "board", "budget": 500, "form": "counts per state" }, { "source": "candidates", "budget": 1400, "form": "one line per researched team" }, { "source": "business_notes", "budget": 500 }, { "source": "rules", "budget": 700 }],
+  "context_limit": 2600, "context": [{ "source": "goal", "budget": 150 }, { "source": "board", "budget": 500, "form": "counts per state" }, { "source": "candidates", "budget": 1400, "form": "one line per researched team" }, { "source": "business_notes", "budget": 500 }, { "source": "rules", "budget": 700 }],
   "keep_out": ["message threads", "people's names and addresses", "product claims"],
   "memory": { "read": ["work", "business"], "write": ["work"] }, "triggers": ["day.start"], "evals": ["lead"],
   "lineage": [{ "version": 1, "at": "2026-12-23", "by": "owner", "why": "Replies go straight to the conversation agent; the lead only decides where judgement across teams is needed." }]

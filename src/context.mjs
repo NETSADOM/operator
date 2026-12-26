@@ -51,18 +51,37 @@ export const SOURCES = {
   allowed_text: { cut: "never", get: ({ event }) => event.body.allowed }, prospect_words: { cut: "head", get: ({ event }) => data(event.body.words) }, draft: { cut: "never", get: ({ event }) => event.body.draft }
 };
 
+/** A context has three parts, so that one statement cannot be read two ways: what holds now, the record of what was said, and the thing to work on. */
+export const PARTS = [
+  { id: "now", head: "# What holds now\nThe only present values of prices, rules, promises and facts.", sources: ["goal", "board", "candidates", "rules", "products_fit", "product", "templates", "prospect_card", "open_promises", "owner_rulings", "person_memory", "still_unknown", "business_notes", "slots", "skills"] },
+  { id: "record", head: "# Record of what was said and shown\nFor what was asked and answered. Where it differs from what holds now about a price, a rule, a promise or a fact, it is out of date. Only their newest message can be newer than a stored fact.", sources: ["page", "thread_summary", "thread", "old_messages", "our_last", "prospect_words"] },
+  { id: "work", head: "# What you work on", sources: ["mail", "task", "allowed_text", "draft"] }
+];
+/** What gives way first when a whole context is over the agent's limit, and how many tokens of it stay. Sources not named here are never shortened for the limit. */
+export const GIVE_WAY = { skills: 0, business_notes: 0, templates: 300, board: 0, candidates: 400, page: 300, thread_summary: 100, old_messages: 500, thread: 500, prospect_words: 200, person_memory: 200, products_fit: 300, mail: 300 };
+
 export function buildContext(d, { agent, event, prospect, person, now }) {
-  const sections = [], parts = [];
+  const items = [];
   for (const c of agent.context) {
     const src = SOURCES[c.source]; if (!src) throw new Error(`${agent.id}: unknown context source ${c.source}`);
-    let text = src.get({ d, agent, event, prospect, person, now }); if (!text) { sections.push({ source: c.source, tokens: 0, budget: c.budget }); continue; }
+    if (!PARTS.some(x => x.sources.includes(c.source))) throw new Error(`${agent.id}: context source ${c.source} belongs to no part`);
+    let text = src.get({ d, agent, event, prospect, person, now }); if (!text) { items.push({ source: c.source, text: null, section: { source: c.source, tokens: 0, budget: c.budget } }); continue; }
     const full = tokens(text), max = c.budget * 4;
     if (full > c.budget && src.cut !== "never") text = trim(text, max, src.cut);
-    sections.push({ source: c.source, tokens: tokens(text), budget: c.budget, ...(full > c.budget ? { full, cut: src.cut !== "never" } : {}) });
-    parts.push(`## ${c.source}\n${text}`);
+    items.push({ source: c.source, text, section: { source: c.source, tokens: tokens(text), budget: c.budget, ...(full > c.budget ? { full, cut: src.cut !== "never" } : {}) } });
   }
   const daily = d.reg.rules.find(r => r.check.kind === "new_contacts_per_day")?.check.max ?? 3;
-  const system = agent.instructions.join("\n").replace("{{business}}", d.reg.owner.business).replace("{{daily_new}}", daily);
+  const rules = agent.instructions.join("\n").replace("{{business}}", d.reg.owner.business).replace("{{daily_new}}", daily), system = `You are the ${agent.role}\nGoal: ${agent.goal}\n${rules}`;
   const what = event.type === "mail.received" ? `A message arrived from ${person?.name}. It is the last one in the thread.` : event.body?.what ?? event.type;
-  return { system: `You are the ${agent.role}\nGoal: ${agent.goal}\n${system}`, user: `Now: ${iso(now)}\nWhat happened: ${what}\n\n${parts.join("\n\n")}`, sections };
+  const user = () => `Now: ${iso(now)}\nWhat happened: ${what}\n\n${PARTS.map(part => { const got = items.filter(x => x.text && part.sources.includes(x.source)); return got.length ? `${part.head}\n\n${got.map(x => `## ${x.source}\n${x.text}`).join("\n\n")}` : null; }).filter(Boolean).join("\n\n")}`;
+  const size = () => tokens(system + user()), limit = agent.context_limit;
+  for (const [source, stays] of Object.entries(GIVE_WAY)) {
+    const over = size() - limit; if (!(over > 0)) break;
+    const x = items.find(i => i.source === source && i.text); if (!x) continue;
+    const had = tokens(x.text), keep = Math.max(stays, had - over - 10); if (keep >= had) continue;
+    x.text = keep > 0 ? trim(x.text, keep * 4, SOURCES[source].cut) : null;
+    x.section = { ...x.section, tokens: x.text ? tokens(x.text) : 0, full: x.section.full ?? had, cut: true, for_limit: true };
+  }
+  const total = size();
+  return { system, user: user(), sections: items.map(x => x.section), total, limit, over: total > limit };
 }
