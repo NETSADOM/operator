@@ -21,7 +21,7 @@ Every action is checked against these twice: when an agent proposes it and again
 | R13 | A promise to a prospect is written down with its date, and kept or withdrawn in writing. | Ines Calder | whole business | 2026-12-23 | `promises` table, own context source, timer on the due date |
 | R14 | At most two harness pilots run at the same time. | Ines Calder | product: delivery-harness | 2026-12-23 | running pilots counted before an order leaves |
 | R15 | At most three new companies are written to per day. | Ines Calder | agent: outreach | 2026-12-23 | contacts counted per day |
-| R16 | The first five first messages wait for the owner, until she has seen how they read. | Ines Calder | agent: outreach | 2026-12-23 | the owner's tier for that tool |
+| R16 | The first five first messages wait for the owner, until the owner has seen how they read. | Ines Calder | agent: outreach | 2026-12-23 | the owner's tier for that tool |
 
 ## An opt-out, step by step
 
