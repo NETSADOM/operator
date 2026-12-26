@@ -9,7 +9,8 @@ const when = r => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, /^(at
 /** Each start of the process leaves a line in the trace: what killed the last one, and the work it left unfinished. */
 export function noteStart(desk, svc) {
   const n = (desk.s.kv("starts") ?? 0) + 1; desk.s.kv("starts", n); if (n === 1) return;
-  desk.s.trace(svc.now ?? svc.kv("now"), "process.restarted", { start: n, after: svc.kv("crashes")?.at(-1) ?? null, unfinished: { events: desk.s.all("SELECT id FROM events WHERE done_at IS NULL").map(r => r.id), actions: desk.s.all("SELECT key, state, attempts FROM actions WHERE state='sending'") } });
+  const known = svc.kv("crashes")?.length ?? 0;
+  desk.s.trace(svc.now || svc.kv("now") || 0, "process.restarted", { start: n, after: known > (desk.s.kv("kills_noted") ?? 0) ? svc.kv("crashes").at(-1) : { point: "stopped from outside" }, unfinished: { events: desk.s.all("SELECT id FROM events WHERE done_at IS NULL").map(r => r.id), actions: desk.s.all("SELECT key, state, attempts FROM actions WHERE state='sending'") } }); desk.s.kv("kills_noted", known);
 }
 export function exportMemory(desk, week, out) {
   const s = desk.s, all = (q, ...a) => s.all(q, ...a).map(when);

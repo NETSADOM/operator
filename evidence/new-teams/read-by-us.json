@@ -1,0 +1,7 @@
+[
+ { "team": "sablecourt", "what": "Rejected at the first step, wrongly. The research agent took \"rules not written down\" as a reason against the rules review; the product entry names it as a reason for it. The answer came from the smallest model of the route (nemotron-3.5-lightning), and nothing checks a no from research." },
+ { "team": "gablewood", "what": "They asked to cancel the call. The team was closed as declined, but they got no confirmation, and the call still stands in the calendar." },
+ { "team": "pellworth", "what": "Anouk Verbeek had handed over to a colleague because she was leaving, and got one more mail after that, with the new price. Her colleague got the same list of free times twice at the same minute." },
+ { "team": "oakhollow", "what": "When the owner changed the price, the desk wrote \"I misstated the price in my previous message\". That is not true: the price had been right when it was sent, and had changed since." },
+ { "team": "winterbourne", "what": "The same question about their systems was asked in three messages in a row." }
+]

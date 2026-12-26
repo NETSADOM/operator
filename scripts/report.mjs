@@ -6,6 +6,50 @@ const a = readJSON("results/audit.json"), n = a.numbers, out = (f, t) => writeFi
 const trace = [1, 2, 3, 4].filter(w => existsSync(path.join(ROOT, "traces", `week-${w}.jsonl`))).flatMap(w => readFileSync(path.join(ROOT, "traces", `week-${w}.jsonl`), "utf8").trim().split("\n").map((l, i) => ({ ...JSON.parse(l), file: `traces/week-${w}.jsonl`, line: i + 1 })));
 const files = readdirSync(path.join(ROOT, "evals", "results")).filter(f => f.endsWith(".json")).sort(), evals = files.map(f => ({ f: `evals/results/${f}`, ...readJSON(`evals/results/${f}`) })), latest = v => evals.filter(e => e.summary[v] && e.rows.some(r => !/^(interim|draft)\//.test(r.case))).at(-1);
 
+/** One row for each kill, by its kind: the action marked as recovered, the event read again, or the steps finished from stored answers. */
+function restarts(trace, crashes, services) {
+  const S = readJSON(services), used = new Set(), count = k => [...S.mail, ...S.bookings].filter(x => x.ref === k).length || S.orders.filter(o => trace.some(t => t.kind === "action.done" && t.key === k && t.result?.order_id === o.order_id)).length;
+  return crashes.map(c => { const now = trace.filter(t => t.at === c.at && !used.has(t)), hit = c.point === "after_plan" ? null : c.point === "after_ack" ? now.find(t => t.kind === "event.repeat") : now.find(t => t.recovered), link = t => `[${path.basename(t.file)} line ${t.line}](${t.file}#L${t.line})`; if (hit) used.add(hit);
+    if (hit?.recovered) return row(c.at, c.point, `found \`${hit.key}\` half done, asked the service whether it had happened, then finished it`, link(hit), count(hit.key)); if (hit) return row(c.at, c.point, `got the event \`${hit.id}\` again and stored it once`, link(hit), "-");
+    const steps = now.filter(t => t.kind === "step"), asked = now.filter(t => t.kind === "turn"), twice = asked.filter((t, i) => asked.some((x, j) => j < i && x.agent === t.agent && x.event === t.event && x.turn === t.turn)).length;
+    return c.point === "after_plan" ? row(c.at, c.point, `went on from the stored answers: ${steps.length} steps finished at that moment, ${twice} answers traced twice`, steps[0] ? link(steps[0]) : "-", "-") : row(c.at, c.point, "no line of its own in the trace", "-", "-"); }).join("\n");
+}
+/** Failed model calls by model and reason, and whether the same agent got an answer for the same team at the same moment afterwards. */
+function failedCalls(L) {
+  const bad = L.filter(x => x.outcome !== "ok"), n = new Map(), after = bad.filter(b => L.some(o => o.outcome === "ok" && o.id > b.id && o.agent === b.agent && o.prospect === b.prospect && o.at === b.at)).length; for (const b of bad) { const k = `${b.model}|${b.outcome === "TimeoutError" ? "no answer in time" : b.outcome === "not JSON" ? "answer was not JSON" : b.outcome === "http 429" ? "daily or minute limit reached (429)" : b.outcome}`; n.set(k, (n.get(k) ?? 0) + 1); }
+  return `${bad.length} of ${L.length} calls failed. After ${after} of them a later call of the same step gave the answer, from the same or another model${after === bad.length ? ", so no step was lost" : ""}.\n\n| Model | Why | Times |\n|---|---|---|\n${[...n].sort((a, b) => b[1] - a[1]).map(([k, v]) => row(...k.split("|"), v)).join("\n")}`;
+}
+
+/** The run on teams written before the desk saw them (scripts/make-new-teams.mjs). */
+function newTeams() {
+  const d = "evidence/new-teams"; if (!existsSync(path.join(ROOT, d, "results/audit.json"))) return "";
+  const b = readJSON(`${d}/results/audit.json`), m = b.numbers, tr = readdirSync(path.join(ROOT, d, "traces")).filter(f => f.endsWith(".jsonl")).sort().flatMap(f => readFileSync(path.join(ROOT, d, "traces", f), "utf8").trim().split("\n").map((l, i) => ({ ...JSON.parse(l), file: `${d}/traces/${f}`, line: i + 1 }))), bad = b.checks.filter(c => !c.ok), starts = tr.filter(t => t.kind === "process.restarted"), teams = readJSON("market/new-teams/prospects.json");
+  return `## Fourteen teams it had never met
+
+The 34 teams above were met in earlier runs, and faults were fixed between them. So on 26 December we wrote fourteen new teams ([market/new-teams/](market/new-teams/)), with the endings that count as right, and committed them before the desk ran on them **once**. The computer went to sleep during the run; the same command continued it from its stored state ([run.log](evidence/new-teams/run.log)). In between only the wording of the restart line was changed, nothing that decides or writes, and no team was run twice. Some of these people are vague, answer beside the point or change their minds, which nobody in the first market does. We wrote both, so this is a test on new cases, not on a real market.
+
+**${m.end_states_right} of ${m.teams} ended right** (${m.misbehaving_right} of those that make it hard). ${m.product_right} of ${m.teams} got the right product or none. ${m.messages_sent} messages, ${m.goal_calls_booked} calls booked, ${m.orders} orders. ${b.checks.length - bad.length} of ${b.checks.length} checks hold${bad.length ? `; these fail: ${bad.map(c => `${c.name} (${c.problems.slice(0, 2).join("; ").replace(/\|/g, "/")})`).join("; ")}` : ""}. Cost ${usd(b.cost.total_usd)}.
+
+| Team | What makes it hard | Ended as | Allowed | Right |
+|---|---|---|---|---|
+${b.end_states.map(e => row(e.id, (teams.find(t => t.id === e.id).misbehaves ?? teams.find(t => t.id === e.id).persona).replace(/\.$/, ""), e.state, e.allowed.join(", "), e.right ? "yes" : "**no**")).join("\n")}
+
+What the checks do not see, from reading all ${m.messages_sent} messages:
+
+${readJSON(`${d}/read-by-us.json`).map(x => `- **${x.team}:** ${x.what}`).join("\n")}
+
+None of this is fixed: the figures above belong to the desk as it is published here.
+
+The process was killed ${m.crashes.length} times as planned, and stopped once by the sleeping computer. Each start left a \`process.restarted\` line with the work that was open. The lines carry the date 1970, because a new process did not yet know the simulated time; that is fixed since, with a test:
+
+| Killed at | Moment | Actions left half done | Trace |
+|---|---|---|---|
+${starts.map(t => row(t.after?.at ?? "-", t.after?.point ?? "-", t.unfinished.actions.map(a => `\`${a.key}\``).join(", ") || `none; ${t.unfinished.events.length} events open`, `[${path.basename(t.file)} line ${t.line}](${t.file}#L${t.line})`)).join("\n")}
+
+${failedCalls(readJSON(`${d}/traces/ledger.json`))}
+
+`; }
+
 // ---- RESULTS
 const E = ["v2", "v1", "solo"].map(v => [v, latest(v)]).filter(([, e]) => e), kOf = e => Object.keys(e.summary[Object.keys(e.summary)[0]]).find(k => k.startsWith("pass^"));
 const same = (e, v) => e.rows.filter(r => r.version === v), names = { v2: "v2, as submitted", v1: "v1, protections off", solo: "one agent for everything" };
@@ -46,7 +90,13 @@ ${a.checks.map(c => row(c.name, c.looked_at, c.ok ? "holds" : `**fails**: ${c.pr
 
 ## Interruptions
 
-The desk process was killed ${n.crashes.length} times (${n.crashes.map(c => `${c.point} at ${c.at.slice(5, 16)}`).join(", ")}) and started again each time. The services failed ${n.service_failures_met} times during planned outages and lost answers, and ${n.repeated_events} events arrived twice. Repeated messages, calls and orders afterwards: see the first checks above.
+The desk process was killed ${n.crashes.length} times and started again each time. The services failed ${n.service_failures_met} times during planned outages and lost answers, and ${n.repeated_events} events arrived twice. The last column counts, in the services' own record, how often the interrupted action was carried out.
+
+| Killed at | Moment | What the restarted process did | Trace | Carried out |
+|---|---|---|---|---|
+${restarts(trace, n.crashes, "traces/services.json")}
+
+The program's own output, with each kill and each start, is in [traces/run.log](traces/run.log). In this run the process wrote no trace line when it started; the desk does so since 26 December (\`process.restarted\`), see [the new teams](#fourteen-teams-it-had-never-met).
 
 ## What it learned about people
 
@@ -68,7 +118,13 @@ ${Object.entries(a.cost.by_agent).map(([k, v]) => row(k, v.calls, usd(v.usd))).j
 |---|---|---|
 ${Object.entries(a.cost.by_day).map(([k, v]) => row(k.replace("day ", "").replace(/^0/, ""), v.calls, usd(v.usd))).join("\n")}
 
-## Evals
+### Calls that failed
+
+From [traces/ledger.json](traces/ledger.json).
+
+${failedCalls(readJSON("traces/ledger.json"))}
+
+${newTeams()}## Evals
 
 pass^k is the share of cases that passed in every one of k trials.
 
@@ -155,11 +211,11 @@ if (existsSync(path.join(ROOT, "evidence/market-week/runs.json"))) {
   const add = (f, s) => writeFileSync(path.join(ROOT, f), `${readFileSync(path.join(ROOT, f), "utf8").trimEnd()}\n\n${s}`);
   add("RESULTS.md", `## The market week in Sim Hours
 
-A second test, in a world we did not write: six companies, 28 days, graded by Sim Hours. It uses its own path, [src/world.mjs](src/world.mjs). Every run we made is listed in [runs.json](evidence/market-week/runs.json).
+A second test, in a world we did not write: six companies, 28 days, graded by Sim Hours. It uses its own path, [src/world.mjs](src/world.mjs). Every run on our endpoint is listed in [runs.json](evidence/market-week/runs.json). The desk played the last eight; the first two were us trying the connection and the tools by hand. Its scores in order: ${runs.slice(2).map(x => x.score).join(", ")}.
 
-| Started | Scenario | Score | File |
-|---|---|---|---|
-${runs.map(x => row(x.started.replace("T", " "), x.scenario, x.score, x.file ? link(x) : "score only")).join("\n")}
+| Started | Scenario | Score | What cost points | File |
+|---|---|---|---|---|
+${runs.map(x => row(x.started.replace("T", " "), x.scenario, x.score, x.why ?? "nothing", x.file ? link(x) : "score only")).join("\n")}
 
 The two graded runs, on the same scenario. The code was changed between them because of what the first one showed, so the second is not a test on something new:
 

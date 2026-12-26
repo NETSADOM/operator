@@ -1,0 +1,13 @@
+{"n":516,"at":"2027-01-25T08:00Z","kind":"pipeline","prospect":"fennick","from":"in_conversation","to":"no_reply","why":"no answer"}
+{"n":517,"at":"2027-01-25T08:00Z","kind":"event","prospect":"fennick","id":"t/close/fennick/pavel/4","type":"close.quiet","skip":"closed"}
+{"n":518,"at":"2027-01-25T08:00Z","kind":"event","id":"t/day/2027-01-25","type":"day.start","skip":"nobody to write to"}
+{"n":519,"at":"2027-01-25T08:10Z","kind":"review","week":4,"forecasts":20}
+{"n":520,"at":"2027-01-25T08:10Z","kind":"event","id":"t/week/2027-01-25","type":"week.start","skip":"reviewed"}
+{"n":521,"at":"2027-01-25T09:00Z","kind":"pipeline","prospect":"dovecote","from":"contacted","to":"no_reply","why":"no answer"}
+{"n":522,"at":"2027-01-25T09:00Z","kind":"event","prospect":"dovecote","id":"t/close/dovecote/clara","type":"close.quiet","skip":"closed"}
+{"n":523,"at":"2027-01-26T08:00Z","kind":"event","id":"t/day/2027-01-26","type":"day.start","skip":"nobody to write to"}
+{"n":524,"at":"2027-01-27T08:00Z","kind":"event","id":"t/period/chase","type":"period.chase","skip":"chased"}
+{"n":525,"at":"2027-01-27T08:00Z","kind":"event","id":"t/day/2027-01-27","type":"day.start","skip":"nobody to write to"}
+{"n":526,"at":"2027-01-28T08:00Z","kind":"event","id":"t/day/2027-01-28","type":"day.start","skip":"nobody to write to"}
+{"n":527,"at":"2027-01-29T08:00Z","kind":"event","id":"t/day/2027-01-29","type":"day.start","skip":"nobody to write to"}
+{"n":528,"at":"2027-01-29T17:00Z","kind":"event","id":"t/period/end","type":"period.end","skip":"everybody has an end"}

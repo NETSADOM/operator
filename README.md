@@ -46,7 +46,8 @@ The owner's hand on a run: `node bin/operator.mjs status|waiting|kill|resume <na
 | [CLAIMS.md](CLAIMS.md) | what we claim, what we know is missing, and a note to the owner |
 | [registry/](registry/) | owner, rules, products, agents, and their schemas |
 | [market/](market/) | the teams with their scripts, and the owner's script |
-| [memory/](memory/), [traces/](traces/) | the submitted sales week |
+| [market/new-teams/](market/new-teams/), [evidence/new-teams/](evidence/new-teams/) | fourteen teams the desk had never met, written before its one run on them, and that run |
+| [memory/](memory/), [traces/](traces/) | the submitted sales week; [traces/run.log](traces/run.log) shows each kill and start |
 | [evidence/market-week/](evidence/market-week/) | the two graded Sim Hours runs: grade, events, actions, our messages |
 | [evals/](evals/) | cases, where each came from, results |
 | [interim-tidewell/](interim-tidewell/) | the Sim Hours world and the eight interim scenarios; each has at least one case (`from.interim`). The answer keys are not in the repository |

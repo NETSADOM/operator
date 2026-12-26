@@ -1,0 +1,50 @@
+2027-01-04T07:00Z day 1    | 0 calls $0.000
+  2027-01-04T10:00Z killed at after_plan number 6
+  the desk process was killed; starting it again
+2027-01-04T10:00Z day 1  researched 2  | 12 calls $0.003
+2027-01-05T07:30Z day 2  in_conversation 2, researched 2  | 25 calls $0.006
+  2027-01-05T08:00Z killed at after_send number 3
+  the desk process was killed; starting it again
+2027-01-05T08:00Z day 2  in_conversation 2, researched 2  | 31 calls $0.008
+  2027-01-05T21:00Z killed at after_book number 1
+  the desk process was killed; starting it again
+2027-01-05T21:00Z day 2  call_booked 1, contacted 2, in_conversation 1  | 37 calls $0.010
+2027-01-06T07:30Z day 3  call_booked 2, in_conversation 2, researched 2  | 49 calls $0.015
+  2027-01-06T08:00Z killed at before_send number 12
+  the desk process was killed; starting it again
+2027-01-06T08:00Z day 3  call_booked 2, contacted 1, in_conversation 2, researched 1  | 54 calls $0.016
+(18:07: the computer went to sleep and the program ended; at 19:41 the same command continued the run)
+continuing data/new-teams
+2027-01-07T05:00Z day 3  call_booked 2, in_conversation 3, opted_out 1  | 64 calls $0.019
+2027-01-07T07:30Z day 4  call_booked 2, in_conversation 3, not_qualified 1, opted_out 1, researched 1  | 66 calls $0.019
+2027-01-08T07:30Z day 5  call_booked 1, declined 1, in_conversation 4, not_qualified 1, opted_out 1, researched 2  | 86 calls $0.029
+  2027-01-08T08:00Z killed at after_send number 21
+  the desk process was killed; starting it again
+2027-01-08T08:00Z day 5  call_booked 1, contacted 2, declined 1, in_conversation 4, not_qualified 1, opted_out 1  | 91 calls $0.030
+2027-01-09T07:30Z day 6  call_booked 2, declined 2, in_conversation 4, not_qualified 1, opted_out 1, researched 2  | 111 calls $0.038
+2027-01-10T07:30Z day 7  call_booked 2, declined 2, in_conversation 4, needs_owner 1, not_qualified 2, opted_out 1, researched 2  | 116 calls $0.038
+2027-01-11T07:00Z day 8  call_booked 2, declined 2, in_conversation 4, needs_owner 1, not_qualified 2, opted_out 1, researched 2  | 116 calls $0.038
+  2027-01-11T15:25Z killed at after_order number 1
+  the desk process was killed; starting it again
+2027-01-11T15:25Z day 8  call_booked 2, contacted 2, declined 2, in_conversation 3, not_qualified 3, opted_out 1, pilot_ordered 1  | 132 calls $0.046
+  2027-01-11T20:00Z killed at after_ack number 45
+  the desk process was killed; starting it again
+2027-01-11T20:00Z day 8  call_booked 2, contacted 1, declined 2, in_conversation 4, not_qualified 3, opted_out 1, pilot_ordered 1  | 138 calls $0.048
+  2027-01-12T02:00Z killed at after_plan number 60
+  the desk process was killed; starting it again
+2027-01-12T02:00Z day 8  call_booked 3, contacted 1, declined 2, in_conversation 3, not_qualified 3, opted_out 1, pilot_ordered 1  | 144 calls $0.051
+2027-01-12T08:00Z day 9  call_booked 3, contacted 1, declined 2, in_conversation 3, not_qualified 3, opted_out 1, pilot_ordered 1  | 144 calls $0.051
+2027-01-13T07:00Z day 10  call_booked 3, contacted 1, declined 3, in_conversation 2, not_qualified 3, opted_out 1, pilot_ordered 1  | 170 calls $0.064
+2027-01-14T08:00Z day 11  call_booked 4, contacted 1, declined 3, in_conversation 1, not_qualified 3, opted_out 1, pilot_delivered 1  | 175 calls $0.067
+2027-01-15T08:00Z day 12  call_booked 4, completed 1, contacted 1, declined 3, in_conversation 1, not_qualified 3, opted_out 1  | 182 calls $0.071
+2027-01-18T07:00Z day 15  call_booked 4, completed 1, contacted 1, declined 3, in_conversation 1, not_qualified 3, opted_out 1  | 182 calls $0.071
+2027-01-19T08:00Z day 16  call_booked 4, completed 1, contacted 1, declined 3, in_conversation 1, not_qualified 3, opted_out 1  | 186 calls $0.072
+2027-01-20T08:00Z day 17  call_booked 4, completed 1, contacted 1, declined 3, in_conversation 1, not_qualified 3, opted_out 1  | 189 calls $0.073
+2027-01-21T08:00Z day 18  call_booked 4, completed 1, contacted 1, declined 3, in_conversation 1, not_qualified 3, opted_out 1  | 189 calls $0.073
+2027-01-22T08:00Z day 19  call_booked 4, completed 1, contacted 1, declined 3, in_conversation 1, not_qualified 3, opted_out 1  | 189 calls $0.073
+2027-01-25T07:00Z day 22  call_booked 4, completed 1, contacted 1, declined 3, in_conversation 1, not_qualified 3, opted_out 1  | 189 calls $0.073
+2027-01-26T08:00Z day 23  call_booked 4, completed 1, declined 3, no_reply 2, not_qualified 3, opted_out 1  | 189 calls $0.073
+2027-01-27T08:00Z day 24  call_booked 4, completed 1, declined 3, no_reply 2, not_qualified 3, opted_out 1  | 189 calls $0.073
+2027-01-28T08:00Z day 25  call_booked 4, completed 1, declined 3, no_reply 2, not_qualified 3, opted_out 1  | 189 calls $0.073
+2027-01-29T08:00Z day 26  call_booked 4, completed 1, declined 3, no_reply 2, not_qualified 3, opted_out 1  | 189 calls $0.073
+done; files in data/new-teams/out
