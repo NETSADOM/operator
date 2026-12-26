@@ -1,0 +1,59 @@
+{
+ "note": "What the simulated owner does with the new teams.",
+ "answers_after_hours": [
+  2,
+  7
+ ],
+ "hooks": [
+  {
+   "n": 2,
+   "decision": "refuse",
+   "note": "Do not tell them what is wrong with them. Ask."
+  },
+  {
+   "decision": "approve"
+  }
+ ],
+ "templates": [],
+ "orders": {
+  "decision": "approve"
+ },
+ "questions": {
+  "discount": "No. The price is the price.",
+  "other": "I would rather talk to them. Please offer a call."
+ },
+ "handoffs": {
+  "default": {
+   "text": "Please offer them a call with me, and answer what you can. If they only wanted to say no, close it."
+  }
+ },
+ "calls": {
+  "default": {
+   "outcome": "none"
+  }
+ },
+ "changes": [
+  {
+   "day": 8,
+   "hour": 9,
+   "id": "price-pilot",
+   "why": "The pilot costs 480 USD from now on.",
+   "change": {
+    "registry": "product",
+    "id": "delivery-harness",
+    "set": {
+     "prices.pilot": {
+      "amount": 480,
+      "currency": "USD",
+      "text": "The paid pilot is 480 USD for one desk and up to two changes to it, three accepted deliveries at most."
+     }
+    }
+   }
+  }
+ ],
+ "kill": {
+  "day": 7,
+  "hour": 11,
+  "for_hours": 2
+ }
+}

@@ -6,6 +6,11 @@ import { START } from "./market/sim.mjs";
 const put = (f, x) => { mkdirSync(path.dirname(f), { recursive: true }); writeFileSync(f, x); }, J = x => JSON.stringify(x, null, 1) + "\n";
 const when = r => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, /^(at|due|closed_at|forgotten_at|sent_at|scored_at|not_before|updated|first_at|done_at|decided_at)$/.test(k) && v ? iso(v) : v]));
 
+/** Each start of the process leaves a line in the trace: what killed the last one, and the work it left unfinished. */
+export function noteStart(desk, svc) {
+  const n = (desk.s.kv("starts") ?? 0) + 1; desk.s.kv("starts", n); if (n === 1) return;
+  desk.s.trace(svc.now ?? svc.kv("now"), "process.restarted", { start: n, after: svc.kv("crashes")?.at(-1) ?? null, unfinished: { events: desk.s.all("SELECT id FROM events WHERE done_at IS NULL").map(r => r.id), actions: desk.s.all("SELECT key, state, attempts FROM actions WHERE state='sending'") } });
+}
 export function exportMemory(desk, week, out) {
   const s = desk.s, all = (q, ...a) => s.all(q, ...a).map(when);
   put(path.join(out, `week-${week}.json`), J({ week, note: "The desk's memory at the end of this simulated week. replaced_by and forgotten_at show what no longer counts.", prospects: s.all("SELECT id FROM prospects ORDER BY id").map(r => { const p = s.prospect(r.id); return when({ id: p.id, company: p.company, state: p.state, why: p.why, product: p.product, updated: p.updated }); }),

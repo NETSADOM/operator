@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 // Runs the simulated four weeks. The desk works in a child process that is killed at planned moments and started again.
-//   node bin/sales-week.mjs [--name sales-week] [--days 28] [--publish]     --publish writes memory/ and traces/ of this repository
+//   node bin/sales-week.mjs [--name sales-week] [--days 28] [--market market] [--publish]     --publish writes memory/ and traces/ of this repository
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { ROOT, DAY, iso } from "../src/infra.mjs";
+import { ROOT, DAY, iso, readJSON } from "../src/infra.mjs";
 import { Desk } from "../src/desk.mjs";
 import { Services } from "../src/market/services.mjs";
 import { Market, run, START } from "../src/market/sim.mjs";
-import { exportMemory, exportTraces, scrubEarlier } from "../src/export.mjs";
+import { exportMemory, exportTraces, scrubEarlier, noteStart } from "../src/export.mjs";
 
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i < 0 ? d : process.argv[i + 1]; }, has = k => process.argv.includes(`--${k}`);
 const name = arg("name", "sales-week"), days = Number(arg("days", 28)), dir = path.join(ROOT, "data", name), out = has("publish") ? ROOT : path.join(dir, "out");
@@ -27,7 +27,8 @@ if (!has("child")) {
     const n = (svc.kv(`crash/${point}`) ?? 0) + 1; svc.kv(`crash/${point}`, n);
     if (CRASHES.some(([p, k]) => p === point && k === n)) { svc.kv("crashes", [...(svc.kv("crashes") ?? []), { at: iso(svc.now), point, n }]); console.log(`  ${iso(svc.now)} killed at ${point} number ${n}`); process.exit(137); }
   };
-  const desk = new Desk({ dir, svc, crash }); desk.s.kv("run", name); const market = new Market(svc); let day = -1;
+  const desk = new Desk({ dir, svc, crash }); desk.s.kv("run", name); const from = arg("market", "market"), market = new Market(svc, { teams: readJSON(`${from}/prospects.json`), owner: readJSON(`${from}/owner-script.json`) }); let day = -1;
+  noteStart(desk, svc);
   if (desk.reg.problems.length) { console.error(JSON.stringify(desk.reg.problems, null, 1)); process.exit(2); }
   await run({ svc, market, desk, end: START + days * DAY, onWeek: w => exportMemory(desk, w, path.join(out, "memory")), onStep: now => {
     const d = Math.floor((now - START) / DAY); if (d === day) return; day = d; const c = desk.s.get("SELECT count(*) n, coalesce(sum(cost_usd),0) c FROM ledger");

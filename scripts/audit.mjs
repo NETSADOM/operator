@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // Checks a finished run from its exported files. It shares no code with the desk, and where it can it uses what the simulated services recorded
-// themselves. node scripts/audit.mjs [folder with traces/ and memory/] [--write]   Writes results/audit.json with --write.
+// themselves. node scripts/audit.mjs [folder with traces/ and memory/] [--market=folder with prospects.json] [--write]   Writes results/audit.json with --write.
 import { readFileSync, existsSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import path from "node:path"; import { fileURLToPath } from "node:url";
-const ROOT = fileURLToPath(new URL("../", import.meta.url)), args = process.argv.slice(2), dir = path.resolve(args.find(a => !a.startsWith("--")) ?? ROOT);
+const ROOT = fileURLToPath(new URL("../", import.meta.url)), args = process.argv.slice(2), market = args.find(a => a.startsWith("--market="))?.slice(9) ?? "market", dir = path.resolve(args.find(a => !a.startsWith("--")) ?? ROOT);
 const J = (...f) => JSON.parse(readFileSync(path.join(...f), "utf8")), T = f => J(dir, "traces", f), t = Date.parse;
-const services = T("services.json"), actions = T("actions.json"), ledger = T("ledger.json"), messages = T("messages.json"), teams = J(ROOT, "market", "prospects.json"), product = id => J(ROOT, "registry", "products", `${id}.json`);
+const services = T("services.json"), actions = T("actions.json"), ledger = T("ledger.json"), messages = T("messages.json"), teams = J(ROOT, market, "prospects.json"), product = id => J(ROOT, "registry", "products", `${id}.json`);
 const weeks = readdirSync(path.join(dir, "memory")).filter(f => /^week-\d+\.json$/.test(f)).sort(), mem = J(dir, "memory", weeks.at(-1)), trace = readdirSync(path.join(dir, "traces")).filter(f => f.endsWith(".jsonl")).sort().flatMap(f => readFileSync(path.join(dir, "traces", f), "utf8").trim().split("\n").map(l => JSON.parse(l)));
 const changes = trace.filter(x => x.kind === "owner.changed"), harness = process.env.HARNESS_REPO ?? path.join(ROOT, "evidence/week2"), day = x => Math.floor((t(x) - t("2027-01-04T00:00Z")) / 864e5) + 1;
 const teamOf = to => teams.find(x => x.people.some(p => p.email === to)), checks = [], check = (name, problems, looked) => checks.push({ name, ok: !problems.length, looked_at: looked, problems: problems.slice(0, 20) });
