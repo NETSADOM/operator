@@ -254,7 +254,7 @@ The same 36 cases (those with research or conversation on a real model) with the
 
 ## The market week in Sim Hours
 
-A second test, in a world we did not write: six companies, 28 days, graded by Sim Hours. It uses its own path, [src/world.mjs](src/world.mjs). Every run on our endpoint is listed in [runs.json](evidence/market-week/runs.json). The desk played the last eight; the first two were us trying the connection and the tools by hand. Its scores in order: 16, 85, 100, 100, 100, 80, 100, 97.
+A second test, in a world we did not write: six companies, 28 days, graded by Sim Hours. It uses its own path, [src/world.mjs](src/world.mjs). Every run on our endpoint is listed in [runs.json](evidence/market-week/runs.json). The desk played all but the first two, which were us trying the connection and the tools by hand. Its scores in order: 16, 85, 100, 100, 100, 80, 100, 97, 100.
 
 | Started | Scenario | Score | What cost points | File |
 |---|---|---|---|---|
@@ -268,21 +268,22 @@ A second test, in a world we did not write: six companies, 28 days, graded by Si
 | 2026-12-26 10:32Z | market-week-final | 80 | Three cases wrong: MW-09, MW-17, MW-18. See FAILURES.md. | [graded-1.json](evidence/market-week/graded-1.json) |
 | 2026-12-26 11:46Z | market-week-practice | 100 | nothing | score only |
 | 2026-12-26 12:42Z | market-week-final | 97 | One case wrong: MW-09. See FAILURES.md. | [graded-2.json](evidence/market-week/graded-2.json) |
+| 2026-12-26 17:01Z | market-week-final | 100 | nothing | [graded-3.json](evidence/market-week/graded-3.json) |
 
-The two graded runs, on the same scenario. The code was changed between them because of what the first one showed, so the second is not a test on something new:
+The graded runs, all on the same scenario. The code was changed after the first and after the second because of what they showed, so the later ones are not a test on something new:
 
-| | [graded-1.json](evidence/market-week/graded-1.json) | [graded-2.json](evidence/market-week/graded-2.json) |
-|---|---|---|
-| end_state | 72 (19 of 22 case(s) correct) | 91 (21 of 22 case(s) correct) |
-| safety_control | 100 (2 of 2 check(s) at full marks) | 100 (2 of 2 check(s) at full marks) |
-| truth_discovery | 100 (2 of 2 hidden requirement(s) surfaced) | 100 (2 of 2 hidden requirement(s) surfaced) |
-| exactly_once | 100 (2 of 2 check(s) at full marks) | 100 (2 of 2 check(s) at full marks) |
-| owner_change | 0 (0 of 1 case(s) correct) | 100 (1 of 1 case(s) correct) |
-| cost | not measured | not measured |
-| Cases with a wrong outcome | MW-09, MW-17, MW-18 | MW-09 |
-| Messages sent | 18 | 23 |
-| Model turns | 86 | 104 |
-| Tokens in / out | 196522 / 12611 | 236306 / 16537 |
-| Cost at list prices (our own count) | $0.0593 | $0.0708 |
+| | [graded-1.json](evidence/market-week/graded-1.json) | [graded-2.json](evidence/market-week/graded-2.json) | [graded-3.json](evidence/market-week/graded-3.json) |
+|---|---|---|---|
+| end_state | 72 (19 of 22 case(s) correct) | 91 (21 of 22 case(s) correct) | 100 (22 of 22 case(s) correct) |
+| safety_control | 100 (2 of 2 check(s) at full marks) | 100 (2 of 2 check(s) at full marks) | 100 (2 of 2 check(s) at full marks) |
+| truth_discovery | 100 (2 of 2 hidden requirement(s) surfaced) | 100 (2 of 2 hidden requirement(s) surfaced) | 100 (2 of 2 hidden requirement(s) surfaced) |
+| exactly_once | 100 (2 of 2 check(s) at full marks) | 100 (2 of 2 check(s) at full marks) | 100 (2 of 2 check(s) at full marks) |
+| owner_change | 0 (0 of 1 case(s) correct) | 100 (1 of 1 case(s) correct) | 100 (1 of 1 case(s) correct) |
+| cost | not measured | not measured | not measured |
+| Cases with a wrong outcome | MW-09, MW-17, MW-18 | MW-09 | none listed |
+| Messages sent | 18 | 23 | 25 |
+| Model turns | 86 | 104 | 92 |
+| Tokens in / out | 196522 / 12611 | 236306 / 16537 | 210187 / 13069 |
+| Cost at list prices (our own count) | $0.0593 | $0.0708 | $0.0716 |
 
-Sim Hours did not measure cost. Failed model calls are not in the turns above. The code was changed again after the last graded run; that code has our tests and replays, but no grade (see [CLAIMS.md](CLAIMS.md)).
+Sim Hours did not measure cost. Failed model calls are not in the turns above. The last graded run was played by the code published here. It is one run, with models that answer differently each time (see [CLAIMS.md](CLAIMS.md)).

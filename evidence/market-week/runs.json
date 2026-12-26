@@ -1,5 +1,5 @@
 {
- "source": "The list of runs Sim Hours returned for our endpoint on 26 December 2026 (endpoint_runs). Scores are the grader's. Only the two graded runs have an exported file here. The reasons are read from each run's debrief; which runs the desk played, from its own records.",
+ "source": "The list of runs Sim Hours returned for our endpoint on 26 December 2026 (endpoint_runs). Scores are the grader's. Only the three graded runs have an exported file here. The reasons are read from each run's debrief; which runs the desk played, from its own records.",
  "runs": [
   {"started": "2026-12-26T08:53Z", "scenario": "market-week-practice", "run_id": "01a2b18e-1f5f-7557-a1a3-696b664c3625", "score": 0, "why": "Not played by the desk: only the connection was tried, and the run was ended on the first day."},
   {"started": "2026-12-26T08:55Z", "scenario": "market-week-practice", "run_id": "01a2b18f-9954-73f0-a26a-95b179122211", "score": 93, "why": "Not played by the desk: its calls were made by hand, with the coding assistant, to learn the world's tools. Safety control 75 (the grader's reason: roi_below_target)."},
@@ -10,6 +10,7 @@
   {"started": "2026-12-26T10:16Z", "scenario": "market-week-practice", "run_id": "01a2b1d9-d6ac-7450-8750-24d1df009872", "score": 100},
   {"started": "2026-12-26T10:32Z", "scenario": "market-week-final", "run_id": "01a2b1e8-d7b5-70ff-b255-ea5d93143853", "score": 80, "file": "graded-1.json", "why": "Three cases wrong: MW-09, MW-17, MW-18. See FAILURES.md."},
   {"started": "2026-12-26T11:46Z", "scenario": "market-week-practice", "run_id": "01a2b22c-a3af-7451-b3ef-599c425a4ac7", "score": 100},
-  {"started": "2026-12-26T12:42Z", "scenario": "market-week-final", "run_id": "01a2b25f-5664-746d-aba3-9dc8a0083906", "score": 97, "file": "graded-2.json", "why": "One case wrong: MW-09. See FAILURES.md."}
+  {"started": "2026-12-26T12:42Z", "scenario": "market-week-final", "run_id": "01a2b25f-5664-746d-aba3-9dc8a0083906", "score": 97, "file": "graded-2.json", "why": "One case wrong: MW-09. See FAILURES.md."},
+  {"started": "2026-12-26T17:01Z", "scenario": "market-week-final", "run_id": "01a2b34c-b0d1-741a-adde-06ebbed1bc20", "score": 100, "file": "graded-3.json"}
  ]
 }

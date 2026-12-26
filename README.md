@@ -48,7 +48,7 @@ The owner's hand on a run: `node bin/operator.mjs status|waiting|kill|resume <na
 | [market/](market/) | the teams with their scripts, and the owner's script |
 | [market/new-teams/](market/new-teams/), [evidence/new-teams/](evidence/new-teams/) | fourteen teams the desk had never met, written before its one run on them, and that run |
 | [memory/](memory/), [traces/](traces/) | the submitted sales week; [traces/run.log](traces/run.log) shows each kill and start |
-| [evidence/market-week/](evidence/market-week/) | the two graded Sim Hours runs: grade, events, actions, our messages |
+| [evidence/market-week/](evidence/market-week/) | the three graded Sim Hours runs (80, 97, 100): grade, events, actions, our messages |
 | [evals/](evals/) | cases, where each came from, results |
 | [interim-tidewell/](interim-tidewell/) | the Sim Hours world and the eight interim scenarios; each has at least one case (`from.interim`). The answer keys are not in the repository |
 | [interim-tamagn/](interim-tamagn/) | an earlier world with eight other scenarios, not submitted; the `world/` cases come from it |

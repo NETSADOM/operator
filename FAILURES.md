@@ -122,13 +122,13 @@ These have no before-and-after figure of their own unless a case is named: the o
 
 ## Found in the market week
 
-From [found.json](evidence/market-week/found.json). The tests are in [tests/world.test.mjs](tests/world.test.mjs) and [tests/models.test.mjs](tests/models.test.mjs), with scripted models. None of the fixes for the second graded run has a grade of its own.
+From [found.json](evidence/market-week/found.json). The tests are in [tests/world.test.mjs](tests/world.test.mjs) and [tests/models.test.mjs](tests/models.test.mjs), with scripted models. The third graded run was played with all of these fixes and scored 100; it does not show what each of them did.
 
 | Seen in | What went wrong | What changed | Test that holds it |
 |---|---|---|---|
 | graded-1 | MW-17: the request for the owner's approval had a sentence as its subject, so the world could not match it to the company, and the pilot was not ordered. | The subject is the prospect's id alone; the details stand in the reason. | a request for approval carries the lead's id alone |
 | graded-1 | MW-18: a call was asked for while the calendar was down and was never booked. | The wish is kept, the person is told, and the call is booked when the calendar works again. | a call asked for while the calendar is down |
-| both graded runs | MW-09: who asked for a quote at a refused discount got the right price in a mail and no quote. | A quote at the price in force is made when one is asked for. The client's words were "send over the $3,200 quote today", and neither graded run made a quote. In the last two full local replays the desk made one at $4,000. The grader names only the case, so the cause is likely, not proven. | who asks for a quote gets one |
+| graded-1 and graded-2 | MW-09: who asked for a quote at a refused discount got the right price in a mail and no quote. | A quote at the price in force is made when one is asked for. In graded-3 the client got a $4,000 quote when he asked for the price, before MW-09, and the case was right. The grader names only the case, so that the missing quote was the cause is likely, not proven. | who asks for a quote gets one |
 | graded-2 | A checker's answer in a slightly different form was not understood, so good messages were thrown away, and in the end a whole company was handed to the owner because of a contractor's mail. | Both forms are read, a small model's no is looked at again by a larger one, and an outside contractor cannot change a company's stage. | the reader's answer is understood in both forms; an outside contractor's mail is answered |
 | graded-2 | An order was held up by an outage and the client heard nothing for three days. | The person is told at once that it is not confirmed yet, and again when it is. | what an outage held up counts once it is through; while the order system is down |
 | local replay | The desk counted days one ahead of the world. | The first morning is day 0, as in the world. | days are counted as the world counts them |
